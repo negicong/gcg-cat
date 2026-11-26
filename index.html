@@ -1155,7 +1155,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       <div class="acc reveal">
         <div class="acc-item">
           <button class="acc-btn" type="button" aria-expanded="false">谁能注册会员<i>＋</i></button>
-          <div class="acc-panel"><p>任何人都可以，用一个邮箱就能注册，不需要学号。正式上线之后可以只开放 @cityu-dg.edu.cn 邮箱，减少广告号。现在这一版是演示版，账号存在你自己的浏览器里。</p></div>
+          <div class="acc-panel"><p>任何人都可以，用一个邮箱就能注册，不需要学号。正式上线之后可以只开放 @cityu-dg.edu.cn 邮箱，减少广告号。现在账号和投稿都放在云端，换设备用同一个邮箱登录，记录还在。</p></div>
         </div>
         <div class="acc-item">
           <button class="acc-btn" type="button" aria-expanded="false">提交的猫多久能出现在花名册<i>＋</i></button>
@@ -1307,7 +1307,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 港城莞小流浪 · 香港城市大学（东莞）</span>
-    <span>演示版本：档案为示例内容；会员账号与投稿存在本机浏览器</span>
+    <span>档案与会员数据存在云端；图片暂以内嵌方式随档案保存</span>
   </div>
 </footer>
 
@@ -1421,60 +1421,217 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     });
   }
 
-  /* ================= 本地数据库 ================= */
-  function loadDB(){
-    let d = null;
-    try{
-      const raw = localStorage.getItem(DB_KEY);
-      if(raw){
-        const parsed = JSON.parse(raw);
-        if(parsed && Array.isArray(parsed.users) && Array.isArray(parsed.animals) && parsed.comments){ d = parsed; }
-      }
-    }catch(e){}
-    if(!d){ d = { users:[], animals:[], comments:{}, createdAt: Date.now(), version:1 }; }
-    d.meta = d.meta || {};
-    d.content = d.content || {};
-    d.images = d.images || {};
-    d.edits = d.edits || {};
-    d.deleted = d.deleted || [];
-    d.ownAnimals = d.ownAnimals || [];
-    d.trashOwn = d.trashOwn || [];
-    d.version = 2;
-    let mustSave = false;
-    if(!d.meta.ownerId){
-      const firstAdmin = d.users.filter(function(u){ return u.role === 'admin'; })[0] || d.users[0];
-      if(firstAdmin){ firstAdmin.role = 'owner'; d.meta.ownerId = firstAdmin.id; mustSave = true; }
+  /* ================= Supabase 后端 ================= */
+  const SB_URL = 'https://bzegiqgokkxcrzonborq.supabase.co';
+  const SB_KEY = 'sb_publishable_GhR6_SR9k7oiA1L0xnvJ0g_wmZOviCJ';
+  const SB_STORE = 'gcw_sb_session_v1';
+
+  let sbSession = null;
+  try{ sbSession = JSON.parse(localStorage.getItem(SB_STORE) || 'null'); }catch(e){}
+
+  function sbSetSession(d){
+    if(d && d.access_token){
+      sbSession = {
+        access_token: d.access_token,
+        refresh_token: d.refresh_token,
+        expires_at: Date.now() + ((d.expires_in || 3600) * 1000),
+        user: d.user || (sbSession && sbSession.user) || null
+      };
+    }else{
+      sbSession = null;
     }
-    if(mustSave){
-      try{ localStorage.setItem(DB_KEY, JSON.stringify(d)); }catch(e){}
+    try{
+      if(sbSession) localStorage.setItem(SB_STORE, JSON.stringify(sbSession));
+      else localStorage.removeItem(SB_STORE);
+    }catch(e){}
+  }
+
+  async function sbRefresh(){
+    if(!sbSession || !sbSession.refresh_token) return false;
+    try{
+      const r = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+        method:'POST',
+        headers:{ apikey:SB_KEY, 'Content-Type':'application/json' },
+        body: JSON.stringify({ refresh_token: sbSession.refresh_token })
+      });
+      if(!r.ok) return false;
+      sbSetSession(await r.json());
+      return true;
+    }catch(e){ return false; }
+  }
+
+  async function sbToken(){
+    if(sbSession && sbSession.expires_at && sbSession.expires_at < Date.now() + 60000){
+      await sbRefresh();
+    }
+    return sbSession && sbSession.access_token ? sbSession.access_token : null;
+  }
+
+  async function sbReq(path, opt){
+    opt = opt || {};
+    const token = await sbToken();
+    const h = { apikey: SB_KEY };
+    if(token) h.Authorization = 'Bearer ' + token;
+    if(opt.body !== undefined) h['Content-Type'] = 'application/json';
+    Object.keys(opt.headers || {}).forEach(function(k){ h[k] = opt.headers[k]; });
+    const r = await fetch(SB_URL + path, {
+      method: opt.method || 'GET',
+      headers: h,
+      body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined
+    });
+    if(r.status === 401 && sbSession && !opt.__retried){
+      if(await sbRefresh()) return sbReq(path, Object.assign({}, opt, { __retried:true }));
+      sbSetSession(null);
+    }
+    if(!r.ok){
+      let msg = '';
+      try{ const d = await r.json(); msg = d.message || d.msg || d.error_description || d.error || ''; }catch(e){}
+      throw new Error(msg || ('HTTP ' + r.status));
+    }
+    const txt = await r.text();
+    return txt ? JSON.parse(txt) : null;
+  }
+
+  async function sbAuth(path, body, method){
+    const r = await fetch(SB_URL + '/auth/v1/' + path, {
+      method: method || 'POST',
+      headers:{ apikey:SB_KEY, 'Content-Type':'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    let d = null;
+    try{ d = await r.json(); }catch(e){}
+    if(!r.ok){
+      const msg = (d && (d.msg || d.message || d.error_description || d.error)) || ('HTTP ' + r.status);
+      throw new Error(msg);
     }
     return d;
   }
-  let DB = loadDB();
 
-  function saveDB(){
+  let DB = { users:[], animals:[], comments:{}, content:{}, images:{}, edits:{}, deleted:[], ownAnimals:[], meta:{} };
+  let SYNC_BASE = null;
+
+  function sbSnapshot(){
+    const m = { animals:{}, comments:{}, own:{}, edits:{}, deleted:{}, content:{}, images:{} };
+    DB.animals.forEach(function(a){ m.animals[a.id] = JSON.stringify(a); });
+    Object.keys(DB.comments).forEach(function(k){
+      (DB.comments[k] || []).forEach(function(c){ m.comments[c.id] = JSON.stringify({ animal_id:k, data:c }); });
+    });
+    (DB.ownAnimals || []).forEach(function(a){ m.own[a.id] = JSON.stringify(a); });
+    Object.keys(DB.edits || {}).forEach(function(k){ m.edits[k] = JSON.stringify(DB.edits[k]); });
+    (DB.deleted || []).forEach(function(id){ m.deleted[id] = '1'; });
+    Object.keys(DB.content || {}).forEach(function(k){ m.content[k] = JSON.stringify(DB.content[k]); });
+    Object.keys(DB.images || {}).forEach(function(k){ m.images[k] = JSON.stringify(DB.images[k]); });
+    return m;
+  }
+
+  function sbUsersFrom(rows){
+    return (rows || []).map(function(p){
+      return { id:p.id, name:p.name, email:p.email, role:p.role, joinedAt: p.joined_at ? new Date(p.joined_at).getTime() : Date.now() };
+    });
+  }
+
+  async function sbReloadUsers(){
+    if(!sbSession){ DB.users = []; return; }
+    const rows = await sbReq('/rest/v1/profiles?select=*&order=joined_at.asc');
+    DB.users = sbUsersFrom(rows);
+  }
+
+  async function sbLoadDB(){
+    const read = function(path){ return sbReq(path).catch(function(){ return []; }); };
+    const res = await Promise.all([
+      read('/rest/v1/animals?select=*'),
+      read('/rest/v1/comments?select=*'),
+      read('/rest/v1/own_animals?select=*'),
+      read('/rest/v1/edits?select=*'),
+      read('/rest/v1/deleted?select=*'),
+      read('/rest/v1/content?select=*'),
+      read('/rest/v1/images?select=*'),
+      read('/rest/v1/settings?select=*')
+    ]);
+    const animals = res[0] || [], comments = res[1] || [], own = res[2] || [], edits = res[3] || [];
+    const deleted = res[4] || [], content = res[5] || [], images = res[6] || [], settings = res[7] || [];
+
+    DB.animals = animals.map(function(r){ return r.data; });
+    DB.comments = {};
+    comments.forEach(function(r){
+      (DB.comments[r.animal_id] = DB.comments[r.animal_id] || []).push(r.data);
+    });
+    DB.ownAnimals = own.map(function(r){ return r.data; });
+    DB.edits = {};
+    edits.forEach(function(r){ DB.edits[r.animal_id] = r.data; });
+    DB.deleted = deleted.map(function(r){ return r.id; });
+    DB.content = {};
+    content.forEach(function(r){ DB.content[r.key] = r.html; });
+    DB.images = {};
+    images.forEach(function(r){ DB.images[r.key] = r.data; });
+    DB.meta = {};
+    settings.forEach(function(r){ if(r.key === 'ownerId') DB.meta.ownerId = r.value; });
+
+    let profiles = [];
+    if(sbSession){
+      try{ profiles = await sbReq('/rest/v1/profiles?select=*&order=joined_at.asc'); }
+      catch(e){ if(/JWT|token|401/i.test(e.message)) sbSetSession(null); }
+    }
+    DB.users = sbUsersFrom(profiles);
+    SYNC_BASE = sbSnapshot();
+  }
+
+  async function sbPush(table, idCol, cur, base, wrap){
+    const ups = [], dels = [];
+    Object.keys(cur).forEach(function(id){
+      if(cur[id] !== base[id]) ups.push(wrap(id, JSON.parse(cur[id])));
+    });
+    Object.keys(base).forEach(function(id){ if(!(id in cur)) dels.push(id); });
+    if(!ups.length && !dels.length) return;
+    if(ups.length){
+      await sbReq('/rest/v1/' + table, {
+        method:'POST', body:ups,
+        headers:{ Prefer:'resolution=merge-duplicates,return=minimal' }
+      });
+    }
+    if(dels.length){
+      await sbReq('/rest/v1/' + table + '?' + idCol + '=in.(' + dels.map(encodeURIComponent).join(',') + ')', { method:'DELETE' });
+    }
+  }
+
+  async function sbSync(){
+    if(!SYNC_BASE){ SYNC_BASE = sbSnapshot(); return; }
+    const base = SYNC_BASE, cur = sbSnapshot();
+    await Promise.all([
+      sbPush('animals', 'id', cur.animals, base.animals, function(id, d){ return { id:id, data:d }; }),
+      sbPush('comments', 'id', cur.comments, base.comments, function(id, d){ return { id:id, animal_id:d.animal_id, data:d.data }; }),
+      sbPush('own_animals', 'id', cur.own, base.own, function(id, d){ return { id:id, data:d }; }),
+      sbPush('edits', 'animal_id', cur.edits, base.edits, function(id, d){ return { animal_id:id, data:d }; }),
+      sbPush('deleted', 'id', cur.deleted, base.deleted, function(id){ return { id:id }; }),
+      sbPush('content', 'key', cur.content, base.content, function(k, v){ return { key:k, html:v }; }),
+      sbPush('images', 'key', cur.images, base.images, function(k, v){ return { key:k, data:v }; })
+    ]);
+    SYNC_BASE = cur;
+  }
+
+  async function saveDB(){
     try{
-      localStorage.setItem(DB_KEY, JSON.stringify(DB));
+      await sbSync();
       return true;
     }catch(e){
-      toast('这台设备的存储空间满了，照片没保存成功。删掉一些旧照片再试。');
+      toast('保存到云端失败：' + (e.message || '网络异常'));
       return false;
     }
   }
 
-  let sessionId = '';
-  try{ sessionId = localStorage.getItem(SESSION_KEY) || ''; }catch(e){}
   function currentUser(){
-    return DB.users.filter(function(u){ return u.id === sessionId; })[0] || null;
-  }
-  function setSession(id){
-    sessionId = id;
-    try{ localStorage.setItem(SESSION_KEY, id); }catch(e){}
-    updateNavAccount();
+    if(!sbSession || !sbSession.user) return null;
+    return DB.users.filter(function(u){ return u.id === sbSession.user.id; })[0] || null;
   }
   function clearSession(){
-    sessionId = '';
-    try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+    if(sbSession && sbSession.access_token){
+      fetch(SB_URL + '/auth/v1/logout', {
+        method:'POST',
+        headers:{ apikey:SB_KEY, Authorization:'Bearer ' + sbSession.access_token }
+      }).catch(function(){});
+    }
+    sbSetSession(null);
+    DB.users = [];
     updateNavAccount();
   }
 
@@ -1871,7 +2028,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
           '<label class="field"><span>密码</span><input name="pass" type="password" required minlength="6" autocomplete="new-password" placeholder="至少 6 位"></label>' +
           '<div class="form-msg" id="registerMsg"></div>' +
           '<button class="btn btn-primary" type="submit">注册</button>' +
-          '<p class="auth-fine">这台设备上的第一个账号会成为主管理员，可以审核、改站内内容，并给其他会员发次级管理员权限。</p>' +
+          '<p class="auth-fine">用站长邮箱注册的账号会自动成为主管理员，可以审核、改站内内容，并给其他会员发次级管理员权限。其他邮箱注册的是普通会员。</p>' +
         '</form>' +
       '</div>' +
     '</div>';
@@ -2022,7 +2179,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       '</div>' +
       review +
       (isAdminUser(u) ? adminToolsHTML(u) : '') +
-      '<p class="auth-fine" style="margin-top:26px">演示版：账号与内容保存在这台设备的浏览器里，换设备或清理浏览器数据会丢失。要多人共享，需要接后端。</p>';
+      '<p class="auth-fine" style="margin-top:26px">账号、档案、留言、审核和页面改动都存在云端，换设备用同一个邮箱登录就能接着用。</p>';
   }
 
   function accountHeadHTML(u){
@@ -2125,7 +2282,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(!location.hash || location.hash === '#/account' || location.hash === '#/submit') location.hash = '#/';
     toast('编辑模式已开。切到要改的页面，点文字就能写，点图片可以换');
   }
-  function exitEditMode(save){
+  async function exitEditMode(save){
     if(!document.body.classList.contains('is-editing')) return;
     if(save){
       let n = 0;
@@ -2136,7 +2293,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       });
       Object.keys(pendingImgs).forEach(function(k){ DB.images[k] = pendingImgs[k]; });
       pendingImgs = {};
-      if(!saveDB()) return;
+      if(!await saveDB()) return;
       toast(n ? '已保存 ' + n + ' 处修改' : '没有新的文字改动');
     }
     $$('[data-ce]').forEach(function(el){ el.removeAttribute('contenteditable'); delete el.__snap; });
@@ -2145,12 +2302,12 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(bar) bar.remove();
     if(!save) location.reload();
   }
-  function ceResetPage(){
+  async function ceResetPage(){
     const raw = (location.hash || '#/').replace(/^#\/?/, '').split('/')[0] || 'home';
     const vk = raw === 'animal' ? 'detail' : raw;
     Object.keys(DB.content).forEach(function(k){ if(k.indexOf('c' + vk) === 0) delete DB.content[k]; });
     Object.keys(DB.images).forEach(function(k){ if(k.indexOf('i' + vk) === 0) delete DB.images[k]; });
-    saveDB();
+    if(!await saveDB()) return;
     location.reload();
   }
   function cePickImage(img){
@@ -2229,7 +2386,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const first = $('#animalForm input[name="name"]');
     if(first) first.focus();
   }
-  function handleAnimalForm(f){
+  async function handleAnimalForm(f){
     const u = currentUser();
     if(!isAdminUser(u)){ toast('只有管理员能改档案'); return; }
     const v = function(n){ return String(f.elements[n].value || '').trim(); };
@@ -2261,57 +2418,56 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       DB.ownAnimals = DB.ownAnimals || [];
       DB.ownAnimals.push(Object.assign({ id:newId, no:'', community:false }, fields));
     }
-    if(!saveDB()) return;
+    if(!await saveDB()) return;
     closeModal();
     toast(id ? '档案已更新' : '档案已新增');
     refreshAll();
     renderAccount();
   }
-  function deleteAnimal(id){
+  async function deleteAnimal(id){
     const u = currentUser();
     if(!isAdminUser(u)){ toast('只有管理员能删档案'); return; }
     const a = allAnimals().filter(function(x){ return x.id === id; })[0];
     if(!a) return;
     if(!window.confirm('确定删掉「' + a.name + '」这份档案？花名册里会立刻消失。')) return;
-    if(ANIMALS.some(function(x){ return x.id === id; }) && DB.deleted.indexOf(id) === -1) DB.deleted.push(id);
-    const own = (DB.ownAnimals || []).filter(function(x){ return x.id === id; })[0];
-    if(own){
-      DB.trashOwn = DB.trashOwn || [];
-      DB.trashOwn.push(own);
-      DB.ownAnimals = DB.ownAnimals.filter(function(x){ return x.id !== id; });
-    }
+    if(DB.deleted.indexOf(id) === -1) DB.deleted.push(id);
     const sub = DB.animals.filter(function(x){ return x.id === id; })[0];
     if(sub) sub.hidden = true;
-    delete DB.edits[id];
-    if(!saveDB()) return;
+    if(!await saveDB()) return;
     toast('档案已删除，可以在「恢复已删除的档案」里找回来');
     if(location.hash.indexOf('#/animal/' + encodeURIComponent(id)) === 0) location.hash = '#/animals';
     refreshAll();
     renderAccount();
   }
-  function restoreDeletedAnimals(){
+  async function restoreDeletedAnimals(){
     const u = currentUser();
     if(!isAdminUser(u)){ toast('只有管理员能恢复档案'); return; }
-    const n = DB.deleted.length + (DB.trashOwn || []).length + DB.animals.filter(function(s){ return s.hidden; }).length;
+    const n = DB.deleted.length + DB.animals.filter(function(s){ return s.hidden; }).length;
     if(!n){ toast('没有删掉的档案'); return; }
     DB.deleted = [];
-    DB.ownAnimals = (DB.ownAnimals || []).concat(DB.trashOwn || []);
-    DB.trashOwn = [];
     DB.animals.forEach(function(s){ delete s.hidden; });
-    if(!saveDB()) return;
+    if(!await saveDB()) return;
     toast('已恢复 ' + n + ' 份档案');
     refreshAll();
     renderAccount();
   }
-  function setUserRole(id, role){
+  async function setUserRole(id, role){
     const u = currentUser();
     if(!isOwner(u)){ toast('只有主管理员能改角色'); return; }
     const target = DB.users.filter(function(x){ return x.id === id; })[0];
     if(!target || target.id === DB.meta.ownerId) return;
-    target.role = role === 'admin' ? 'admin' : 'member';
-    saveDB();
-    toast(role === 'admin' ? '已设' + target.name + '为次级管理员' : '已取消 ' + target.name + ' 的管理员权限');
-    renderAccount();
+    const next = role === 'admin' ? 'admin' : 'member';
+    try{
+      await sbReq('/rest/v1/profiles?id=eq.' + encodeURIComponent(id), {
+        method:'PATCH', body:{ role:next },
+        headers:{ Prefer:'return=minimal' }
+      });
+      target.role = next;
+      toast(next === 'admin' ? '已设' + target.name + '为次级管理员' : '已取消 ' + target.name + ' 的管理员权限');
+      renderAccount();
+    }catch(e){
+      toast('改角色失败：' + (e.message || '网络异常'));
+    }
   }
   function refreshAll(){
     renderChips();
@@ -2353,19 +2509,32 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   }
 
   /* ================= 登录 / 注册 ================= */
+  function sbErrText(e){
+    const m = String((e && e.message) || e || '');
+    if(/Invalid login credentials/i.test(m)) return '邮箱或密码不对';
+    if(/already registered|User already exists/i.test(m)) return '这个邮箱已经注册过了，直接登录';
+    if(/Password should be|at least 6/i.test(m)) return '密码至少 6 位';
+    if(/Unable to validate email|invalid email/i.test(m)) return '邮箱格式不太对';
+    if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return '连不上 Supabase，检查网络再试';
+    return m || '操作失败，再试一次';
+  }
+
   async function handleLogin(f){
     clearMsg('loginMsg');
     const email = String(f.elements.email.value || '').trim().toLowerCase();
     const pass = String(f.elements.pass.value || '');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ formMsg('loginMsg','邮箱格式不太对'); return; }
     if(pass.length < 6){ formMsg('loginMsg','密码至少 6 位'); return; }
-    const u = DB.users.filter(function(x){ return x.email === email; })[0];
-    if(!u){ formMsg('loginMsg','这个邮箱还没注册，先切到「注册」'); return; }
-    const h = await pwHash(email, pass);
-    if(h !== u.pass){ formMsg('loginMsg','密码不对，再试一次'); return; }
-    setSession(u.id);
-    toast('已登录，欢迎回来');
-    renderAccount();
+    try{
+      const d = await sbAuth('token?grant_type=password', { email:email, password:pass });
+      sbSetSession(d);
+      await sbReloadUsers();
+      updateNavAccount();
+      toast('已登录，欢迎回来');
+      renderAccount();
+    }catch(e){
+      formMsg('loginMsg', sbErrText(e));
+    }
   }
 
   async function handleRegister(f){
@@ -2377,21 +2546,26 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(name.length > 16){ formMsg('registerMsg','昵称最多 16 个字'); return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ formMsg('registerMsg','邮箱格式不太对'); return; }
     if(pass.length < 6){ formMsg('registerMsg','密码至少 6 位'); return; }
-    if(DB.users.some(function(u){ return u.email === email; })){ formMsg('registerMsg','这个邮箱已经注册过了，直接登录'); return; }
-
-    const h = await pwHash(email, pass);
-    const first = DB.users.length === 0;
-    const user = { id:uid('u'), name:name, email:email, pass:h, role:(first ? 'owner' : 'member'), joinedAt:Date.now() };
-    DB.users.push(user);
-    if(first) DB.meta.ownerId = user.id;
-    if(!saveDB()) return;
-    setSession(user.id);
-    toast(first ? '注册成功。第一个账号是主管理员，可以审核、改内容、授权次级管理员' : '注册成功，欢迎');
-    renderAccount();
+    try{
+      const d = await sbAuth('signup', { email:email, password:pass, data:{ name:name } });
+      const sess = d && d.access_token ? d : (d && d.session ? Object.assign({}, d.session, { user:d.user || d.session.user }) : null);
+      if(!sess){
+        formMsg('registerMsg','注册请求已发出。如果这个邮箱已经用过，直接切到「登录」；否则去邮箱点一下确认链接再回来。');
+        return;
+      }
+      sbSetSession(sess);
+      await sbReloadUsers();
+      const u = currentUser();
+      updateNavAccount();
+      toast(u && u.role === 'owner' ? '注册成功。站长账号已激活，可以审核、改内容、授权次级管理员' : '注册成功，欢迎');
+      renderAccount();
+    }catch(e){
+      formMsg('registerMsg', sbErrText(e));
+    }
   }
 
   /* ================= 提交新发现 ================= */
-  function handleSubmit(f){
+  async function handleSubmit(f){
     const u = currentUser();
     if(!u){ toast('请先登录'); location.hash = '#/account'; return; }
     const v = function(n){ return String(f.elements[n].value || '').trim(); };
@@ -2410,7 +2584,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       status:'待核实', reviewNote:'', seenAt:v('seenAt')
     };
     DB.animals.unshift(sub);
-    if(!saveDB()) return;
+    if(!await saveDB()) return;
     pending.submit = [];
     renderThumbs('submit');
     f.reset();
@@ -2419,7 +2593,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   }
 
   /* ================= 留言 ================= */
-  function handleComment(f){
+  async function handleComment(f){
     const u = currentUser();
     if(!u){ toast('请先登录'); return; }
     const id = f.getAttribute('data-animal');
@@ -2430,7 +2604,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       id:uid('c'), userId:u.id, userName:u.name, at:dateOnly(Date.now()),
       text:text, photos:pending.comment.slice()
     });
-    if(!saveDB()) return;
+    if(!await saveDB()) return;
     pending.comment = [];
     toast('已发布');
     renderDetail(id);
@@ -2565,7 +2739,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     renderThumbs(kind);
   });
 
-  document.addEventListener('click', function(e){
+  document.addEventListener('click', async function(e){
     const tab = e.target.closest('.auth-tab');
     if(tab){
       $$('.auth-tab').forEach(function(t){ t.classList.toggle('is-on', t === tab); });
@@ -2604,7 +2778,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       if(!DB.content || !Object.keys(DB.content).length){ toast('还没有文字改动'); return; }
       if(window.confirm('清除所有页面文字改动，恢复成原始文案？')){
         DB.content = {};
-        saveDB();
+        if(!await saveDB()) return;
         location.reload();
       }
       return;
@@ -2613,7 +2787,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       if(!DB.images || !Object.keys(DB.images).length){ toast('还没有换过图片'); return; }
       if(window.confirm('恢复所有页面图片为默认图？')){
         DB.images = {};
-        saveDB();
+        if(!await saveDB()) return;
         location.reload();
       }
       return;
@@ -2641,7 +2815,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         sub.status = '未通过';
         sub.reviewNote = note;
       }
-      if(!saveDB()) return;
+      if(!await saveDB()) return;
       toast(act === 'approve' ? '已收录，档案出现在花名册' : '已驳回');
       renderAccount();
       renderChips();
@@ -2719,13 +2893,23 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   }, true);
 
   /* ================= 启动 ================= */
-  ceAssign();
-  ceApply();
-  updateNavAccount();
-  renderChips();
-  renderGrid();
-  refreshStats();
-  route();
+  (async function boot(){
+    try{
+      await sbLoadDB();
+    }catch(e){
+      toast('云端没连上：' + (e.message || '网络异常') + '。现在看到的是本地模板，改动存不进去。');
+    }
+    ceAssign();
+    ceApply();
+    updateNavAccount();
+    renderChips();
+    renderGrid();
+    refreshStats();
+    renderFeatured();
+    route();
+    if(location.hash === '#/account') renderAccount();
+    if(location.hash === '#/submit') syncSubmit();
+  })();
 })();
 
 </script>

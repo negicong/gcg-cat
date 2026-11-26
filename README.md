@@ -1,18 +1,149 @@
-# gcg cat
+# 港城莞小流浪・校园流浪动物站点
 
-第一个 GitHub 仓库，用来跑通本地和远程的这条链路。
+香港城市大学（东莞）校园流浪动物救助小组的站点。前端是一个 `index.html`，托管在 Netlify；账号、档案、留言、审核、页面改动都存在 Supabase，换设备用同一个邮箱登录，数据还在。
 
-## 环境
+- 线上地址：https://gcg-cat.netlify.app/
+- 代码仓库：https://github.com/negicong/gcg-cat
+- 后端项目：Supabase（东京区，项目 ref `bzegiqgokkxcrzonborq`）
 
-- Git for Windows
-- SSH 认证（ed25519 密钥）
-- 默认分支 main
+## 页面结构
 
-## 常用命令
+只有一个 `index.html`，七个栏目靠地址栏的 `#` 切换：
 
+- 首页：主视觉、四组数字、常客预览、日常四件事、救助流程、绝育说明、会员入口
+- 花名册：当前只有样板猫豆花，可按状态 / 物种 / 性别 / 绝育筛选，也能搜名字和出没点
+- 档案详情：照片、基本信息、性格小传、值班记录、按状态变化的行动提示、留言与照片
+- 会员中心：注册 / 登录；登录后显示我的提交、我的留言；管理员另有审核台、档案管理和全站编辑，主管理员还有角色管理
+- 提交新发现：会员填表提交没建档的猫，先进入待审队列
+- 救助指南：先判断的三步、六种常见场景、投喂规范、TNR 说明、紧急联络
+- 关于我们：缘起、时间线、分工、物资与账目、会员规则
+
+手机上自动变单栏、双列卡片和折叠菜单。
+
+## 账号与权限
+
+三级身份：
+
+- `owner` 主管理员：站长账号。可以审核、改全站内容、增删改档案，还能把会员提成次级管理员
+- `admin` 次级管理员：能审核、编辑内容、管理档案，但改不了别人的角色
+- `member` 普通会员：能提交新发现、留言、补照片
+
+站长邮箱已经写进 Supabase 的注册触发器。用这个邮箱注册，账号会自动变成 `owner`，同时写入 `settings.ownerId`；其他邮箱注册都是 `member`。要换站长邮箱，改数据库里的 `handle_new_user()` 函数，再把 `settings.ownerId` 更新成新账号的 id。
+
+主管理员在「会员中心 → 角色管理」里改角色，写的是 `profiles.role`，不是只存在浏览器里。主管理员自己那一行不显示下拉，避免误操作。
+
+## 数据怎么存
+
+Supabase 里 9 张表，前端通过 REST 接口读写：
+
+| 表 | 存什么 |
+| --- | --- |
+| `profiles` | 会员资料，id 对应 `auth.users.id`，含昵称、邮箱、角色、加入时间 |
+| `settings` | 站点级配置，目前存 `ownerId` |
+| `animals` | 会员投稿的档案，`data` 是整份 JSON；审核通过后前台可见 |
+| `comments` | 档案下的留言，`data` 含文字、照片、作者 |
+| `own_animals` | 管理员直接新增的档案，不进审核队列，直接进花名册 |
+| `edits` | 对样板档案的字段级修改 |
+| `deleted` | 被删掉的档案 id；删档案只写这里，原行保留，方便恢复 |
+| `content` | 全站编辑改过的文字，按页面顺序做 key |
+| `images` | 全站编辑换过的图片，存 data URL |
+
+行级权限（RLS）大致是：
+
+- 档案、留言、页面内容、图片：所有人可读；登录用户可提交；管理员可改可删
+- `profiles`：登录用户可读；本人可改自己的昵称；主管理员可改角色
+- `settings`：所有人可读；只有主管理员可写
+- 审核动作（改 `animals.data.status`）只允许 `admin` / `owner`
+
+新项目建表后，记得给 `anon` 和 `authenticated` 授权，否则 REST 会返回 401 `permission denied for table ...`。当前库已经执行过：
+
+```sql
+grant usage on schema public to anon, authenticated;
+grant select on public.animals, public.comments, public.own_animals,
+  public.edits, public.deleted, public.content, public.images, public.settings to anon;
+grant select, insert, update, delete on public.animals, public.comments,
+  public.own_animals, public.edits, public.deleted, public.content,
+  public.images, public.settings to authenticated;
+grant select, insert, update on public.profiles to authenticated;
 ```
-git status
-git add .
-git commit -m "提交说明"
-git push
+
+### 图片
+
+现在没有开 Supabase Storage，照片在浏览器里压到 1000px、JPEG 0.72 后以 base64 data URL 存进 `animals` / `comments` 的 JSON，以及 `images` 表。好处是少配一个服务，坏处是单行会比较大。投稿多了以后建议迁到 Storage：建公开 bucket，前端只存图片 URL，再把旧数据分批搬过去。
+
+### 邮箱确认
+
+Supabase 的 Authentication → Sign In / Providers 里，「Confirm email」已经关掉。注册后直接返回 session，不用去邮箱点链接。要恢复验证，打开这个开关即可，前端已经处理「没有 session，先去邮箱确认」的提示。
+
+## 本地怎么跑
+
+`index.html` 可以直接双击打开看样式，但 `file://` 下 Supabase 的跨域请求会被拦，登录和数据读写都不正常。本地调试起一个静态服务器：
+
+```bash
+npx serve .
+# 或
+python -m http.server 8123
 ```
+
+然后打开 `http://localhost:8123/index.html`。
+
+前端用到的两个常量在 `index.html` 的 Supabase 区块开头：
+
+```js
+const SB_URL = 'https://bzegiqgokkxcrzonborq.supabase.co';
+const SB_KEY = 'sb_publishable_...';
+```
+
+`SB_KEY` 是 publishable key，可以公开在前端；**不要**把 `service_role` key 或 Supabase 个人访问令牌写进页面、仓库或聊天记录。
+
+## 部署
+
+### Netlify
+
+站点 `gcg-cat` 已经创建，`sso_login` 已关，线上公开可访问。
+
+```bash
+npx netlify deploy --prod --dir .
+```
+
+在项目目录执行即可。只会传 `index.html` 和 `assets/` 里实际引用到的文件。
+
+### GitHub
+
+仓库 `negicong/gcg-cat`，主分支 `main`。推送：
+
+```bash
+git add index.html README.md assets .gitignore
+git commit -m "接入 Supabase 后端"
+git push origin main
+```
+
+Netlify 目前是手动 deploy，不跟 GitHub 自动构建。要让每次 push 自动上线，在 Netlify 后台把站点连到仓库，构建命令留空，发布目录填 `/`。
+
+## 管理员日常操作
+
+1. 用站长邮箱在 `#/account` 注册，自动成为主管理员
+2. 会员在 `#/submit` 填表、传照片，状态是「待核实」，只出现在会员中心
+3. 管理员在「审核台」通过，档案标成「新发现」并进入花名册；驳回要写原因，会员能看到
+4. 「档案管理」可以改任何一只猫的全部字段，新增档案直接进花名册，删除只写进 `deleted`，可以恢复
+5. 「进入全站编辑」后，点页面上的标题、段落、条目直接改，点图片换图；保存写 `content` / `images`
+6. 主管理员在「角色管理」里把会员提成次级管理员，或退回会员
+
+全站编辑用页面顺序做 key（如 `chome1`）。大改 HTML 结构、增删段落后，旧改动可能对不上，需要重新改一次。
+
+## 还没做的
+
+- 没有找回密码、封号、举报入口
+- 图片没有审核，管理员只能整条通过或驳回
+- 没有 Storage，图片以 base64 存在数据库里
+- 走失协查地图、站内消息通知没做
+- 账目、时间线仍是示例内容，需要替换成真实数据
+- 邮件通知没接，审核结果要会员自己回来看
+
+## 细节
+
+- 字体走在线字体（Noto Serif SC / Noto Sans SC），断网回退宋体、黑体
+- 系统开了「减少动态效果」时，滚动动画会关掉
+- 图片懒加载，首屏只加载需要的图
+- 留言和投稿文本都做 HTML 转义，照片由 canvas 重新编码，降低被塞脚本的风险
+- 前端保存是整份快照 diff：新增/改动走 upsert，删掉的 key 走 delete，`saveDB()` 是异步的，所有写操作都要 `await`
