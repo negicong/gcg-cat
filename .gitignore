@@ -1,0 +1,7 @@
+# 生成时的原图，网页不需要，上传 GitHub 前可以不传
+assets/originals/
+
+# 系统杂物
+.DS_Store
+Thumbs.db
+desktop.ini
