@@ -118,7 +118,7 @@ git commit -m "接入 Supabase 后端"
 git push origin main
 ```
 
-Netlify 目前是手动 deploy，不跟 GitHub 自动构建。要让每次 push 自动上线，在 Netlify 后台把站点连到仓库，构建命令留空，发布目录填 `/`。
+Netlify 已经连到 `negicong/gcg-cat` 的 `main` 分支，构建命令留空，发布目录是仓库根目录。正常情况下 push 到 main 就会自动触发一次生产部署；如果后台看到构建失败，先检查 GitHub 仓库 Settings → Deploy keys 里的 Netlify 只读密钥是否还在。
 
 ## 管理员日常操作
 
