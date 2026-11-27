@@ -7,7 +7,8 @@
 <meta name="description" content="香港城市大学（东莞）校园流浪动物救助小组。校园猫狗档案、TNR 绝育记录、会员投稿与校园救助指南。">
 <meta property="og:title" content="港城莞小流浪 · 校园流浪动物救助">
 <meta property="og:description" content="在松山湖的校园里，有人替它们留了一盏灯。">
-<meta property="og:image" content="assets/hero-lake-dusk.jpg">
+<meta property="og:image" content="https://gcg-cat.netlify.app/assets/hero-lake-dusk.jpg">
+<meta property="og:url" content="https://gcg-cat.netlify.app/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='27' rx='8.6' ry='6.8' fill='%231E3A2C'/%3E%3Ccircle cx='8.4' cy='17.2' r='4' fill='%231E3A2C'/%3E%3Ccircle cx='15.6' cy='10.4' r='4.1' fill='%231E3A2C'/%3E%3Ccircle cx='24.4' cy='10.4' r='4.1' fill='%231E3A2C'/%3E%3Ccircle cx='31.6' cy='17.2' r='4' fill='%231E3A2C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
@@ -307,6 +308,8 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(33px,4.2vw,55px);lin
 .photo-modal-grid button{border:1px solid var(--line);border-radius:6px;padding:0;overflow:hidden;background:var(--paper-3);cursor:pointer;transition:.2s}
 .photo-modal-grid button:hover{border-color:var(--moss);transform:translateY(-1px)}
 .photo-modal-grid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.photo-gallery-more{grid-column:1/-1;margin:8px 0 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);color:var(--ink-2);font:400 13px var(--sans);padding:10px 14px;cursor:pointer;transition:.2s}
+.photo-gallery-more:hover{border-color:var(--moss);color:var(--moss)}
 @media(max-width:720px){.photo-modal{padding:10px}.photo-modal-grid{grid-template-columns:repeat(2,1fr);padding:14px}.photo-modal-head{padding:15px 16px}.photo-modal-grid img{aspect-ratio:1}}
 .detail-caption{margin:12px 0 0;font-size:11.5px;letter-spacing:.08em;color:var(--ink-3)}
 .traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
@@ -487,6 +490,16 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(33px,4.2vw,55px);lin
   box-shadow:0 16px 30px -18px rgba(0,0,0,.6);
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.boot-loading{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--paper);color:var(--ink-2);font-size:13px;letter-spacing:.06em;transition:opacity .25s}
+.boot-loading.is-hidden{opacity:0;pointer-events:none}
+.boot-loading p{margin:0}
+.boot-spinner{width:28px;height:28px;border:2px solid var(--line);border-top-color:var(--moss);border-radius:50%;animation:bootSpin .8s linear infinite}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+.data-warning{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:12px;justify-content:center;background:#3E3028;color:#F7F2E7;padding:10px 14px;border-radius:8px;font-size:12.5px;line-height:1.6;box-shadow:0 12px 28px -16px rgba(0,0,0,.55)}
+.data-warning button{border:1px solid rgba(247,242,231,.35);background:transparent;color:#F7F2E7;border-radius:999px;padding:4px 10px;font:400 11.5px var(--sans);cursor:pointer}
+.data-warning button:hover{background:rgba(247,242,231,.12)}
+body.is-modal-open{overflow:hidden}
+.view[hidden]{display:none!important}
 
 /* ================= 响应式 ================= */
 @media (max-width:1080px){
@@ -578,6 +591,10 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(33px,4.2vw,55px);lin
 .auth-tab.is-on{color:var(--ink)}
 .auth-tab.is-on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--persim)}
 .auth-form{display:flex;flex-direction:column;gap:15px}
+.pw-wrap{position:relative}
+.pw-wrap input{width:100%;padding-right:58px}
+.pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--ink-3);font:400 11px var(--sans);cursor:pointer;padding:4px 6px}
+.pw-toggle:hover{color:var(--moss)}
 .auth-form .field span{font-size:11.5px;letter-spacing:.08em}
 .auth-form .btn{margin-top:4px;justify-content:center}
 .auth-fine{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.75}
@@ -591,6 +608,8 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(33px,4.2vw,55px);lin
 .member-id p{margin:4px 0 0;font-size:12.5px;color:var(--ink-3)}
 .role-badge{font-family:var(--sans);font-size:10px;letter-spacing:.08em;color:var(--persim);border:1px solid rgba(207,91,55,.4);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .member-head .btn{margin-left:auto}
+.member-head-actions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.member-head-actions .btn{margin-left:0}
 .member-stats{display:flex;margin-top:22px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper-2)}
 .member-stats div{flex:1;padding:15px 20px}
 .member-stats div + div{border-left:1px solid var(--line-2)}
@@ -665,6 +684,8 @@ a.m-item:hover .m-body b{color:var(--persim)}
 .c-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .c-photos img{width:104px;height:104px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--paper-3)}
 .c-empty{margin:18px 0 0;font-size:13px;color:var(--ink-3)}
+.comments-more{margin:16px 0 0;width:100%;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);color:var(--ink-2);font:400 13px var(--sans);padding:10px 14px;cursor:pointer;transition:.2s}
+.comments-more:hover{border-color:var(--moss);color:var(--moss)}
 .c-login{margin-top:20px}
 .comment-form{margin-top:22px;background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:16px}
 .cf-head{display:flex;gap:10px;align-items:flex-start}
@@ -689,6 +710,18 @@ a.m-item:hover .m-body b{color:var(--persim)}
 .pr-status{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:2px 7px;white-space:nowrap;color:var(--ink-3)}
 .pr-status.ok{color:#1E5D57;border-color:rgba(30,93,87,.35)}
 .pr-status.no{color:var(--persim);border-color:rgba(207,91,55,.35)}
+.info-apply .info-pending{margin:12px 0 0;font-size:12px;line-height:1.8;color:var(--persim)}
+.info-apply .btn{margin-top:14px}
+.review-card.info-review{grid-template-columns:1fr}
+.info-diff{margin-top:12px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.info-diff-row{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:12.5px;line-height:1.75}
+.info-diff-row:last-child{border-bottom:0}
+.info-diff-row > b{font-family:var(--serif);font-weight:600;color:var(--ink-2)}
+.info-diff-row .old{color:var(--ink-3);text-decoration:line-through;overflow-wrap:anywhere}
+.info-diff-row .new{color:var(--ink);overflow-wrap:anywhere}
+.info-diff-row .new b{font-weight:600;color:var(--moss)}
+.info-log-preview{white-space:pre-line}
+.member-info-note{margin:5px 0 0;font-size:12px;line-height:1.7;color:var(--ink-3)}
 
 /* ================= 提交新发现 ================= */
 .submit-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:42px;align-items:start}
@@ -725,6 +758,28 @@ a.m-item:hover .m-body b{color:var(--persim)}
 .admin-panel{margin-top:44px;border-top:1px solid var(--line);padding-top:28px;display:grid;gap:36px}
 .admin-panel .m-block{margin-top:0}
 .admin-list{margin-top:14px;border-top:1px solid var(--line-2)}
+.record-filter{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:var(--ink-3)}
+.record-filter select{border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:7px 10px;font:400 12.5px var(--sans);color:var(--ink);outline:none}
+.record-filter select:focus{border-color:var(--moss)}
+.record-list{margin-top:14px;border-top:1px solid var(--line-2)}
+.record-item{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.record-kind{font-family:var(--serif);font-size:11px;line-height:1.5;color:var(--moss);border:1px solid rgba(47,79,58,.28);border-radius:999px;padding:3px 8px;white-space:nowrap;flex:none}
+.record-main{min-width:0;flex:1}
+.record-title{font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
+.record-title a{color:inherit;text-decoration:none}
+.record-title a:hover{color:var(--moss);text-decoration:underline;text-underline-offset:3px}
+.record-owner{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--ink-3);margin-left:7px;white-space:nowrap}
+.record-text{margin:5px 0 0;font-size:12.5px;line-height:1.75;color:var(--ink-2);overflow-wrap:anywhere}
+.record-change{margin:3px 0 0;font-size:12px;line-height:1.7;color:var(--ink-2);overflow-wrap:anywhere}
+.record-change b{font-family:var(--serif);font-weight:600;color:var(--ink-3);margin-right:5px}
+.record-thumbs{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.record-thumbs img{width:38px;height:38px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.record-meta{margin:6px 0 0;font-size:11px;color:var(--ink-3);line-height:1.6}
+.record-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.record-summary{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;padding:0 0 2px;font-size:12px;color:var(--ink-3)}
+.record-summary b{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.records-modal .modal-card{width:min(800px,96vw)}
+.records-modal .modal-body{max-height:72vh}
 .admin-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2)}
 .admin-row b{font-family:var(--serif);font-size:15.5px;font-weight:600}
 .ar-body{min-width:0}
@@ -801,6 +856,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
 </style>
 </head>
 <body>
+<div class="boot-loading" id="bootLoading" role="status" aria-live="polite"><span class="boot-spinner" aria-hidden="true"></span><p>正在同步档案…</p></div>
 <a class="skip" href="#main" onclick="var m=document.getElementById('main');if(m){m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}return false;">跳到正文</a>
 
 <!-- ================= 导航 ================= -->
@@ -962,7 +1018,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         <ol class="member-steps">
           <li><b>01</b><span>注册一个账号，留一个昵称</span></li>
           <li><b>02</b><span>提交新发现，或者在档案下留言、补照片</span></li>
-          <li><b>03</b><span>值班同学核实之后，内容才会公开</span></li>
+          <li><b>03</b><span>新发现和补充档案照片核实后公开；留言和留言照片发布后即时公开</span></li>
         </ol>
       </div>
     </div>
@@ -980,7 +1036,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
 </section>
 
 <!-- ================= 视图：花名册 ================= -->
-<section class="view" id="view-animals">
+<section class="view" id="view-animals" hidden>
   <div class="page-head wrap">
     <p class="eyebrow">花名册</p>
     <h1>这些档案，<br>是校园里最具体的一份名单</h1>
@@ -1009,12 +1065,12 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
 </section>
 
 <!-- ================= 视图：档案详情 ================= -->
-<section class="view" id="view-detail">
+<section class="view" id="view-detail" hidden>
   <div id="detailBox"></div>
 </section>
 
 <!-- ================= 视图：救助指南 ================= -->
-<section class="view" id="view-guide">
+<section class="view" id="view-guide" hidden>
   <div class="page-head wrap">
     <p class="eyebrow">救助指南</p>
     <h1>在校园里遇到它，<br>先别急着伸手</h1>
@@ -1131,7 +1187,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
 </section>
 
 <!-- ================= 视图：关于 ================= -->
-<section class="view" id="view-about">
+<section class="view" id="view-about" hidden>
   <div class="page-head wrap">
     <p class="eyebrow">关于我们</p>
     <h1>几个人，一本花名册，<br>和一群不肯离开的猫</h1>
@@ -1264,13 +1320,13 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
 </main>
 
 <!-- ================= 视图：会员 ================= -->
-<section class="view" id="view-account">
+<section class="view" id="view-account" hidden>
   <div class="page-head wrap" id="accountHead"></div>
   <div class="wrap" id="accountBox" style="padding-bottom:96px"></div>
 </section>
 
 <!-- ================= 视图：提交新发现 ================= -->
-<section class="view" id="view-submit">
+<section class="view" id="view-submit" hidden>
   <div class="page-head wrap">
     <p class="eyebrow">提交新发现</p>
     <h1>在校园里遇到一只<br>没见过的猫？</h1>
@@ -1389,6 +1445,8 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   const MAX_COMMENT_PHOTOS = 2;
   const MAX_PHOTO_REQUEST = 4;
   const VISIBLE_DETAIL_PHOTOS = 10;
+  const COMMENT_PAGE = 20;
+  const GALLERY_PAGE = 24;
 
   const $  = function(s,r){ return (r||document).querySelector(s); };
   const $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
@@ -1495,7 +1553,18 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   /* ================= Supabase 后端 ================= */
   const SB_URL = 'https://bzegiqgokkxcrzonborq.supabase.co';
   const SB_KEY = 'sb_publishable_GhR6_SR9k7oiA1L0xnvJ0g_wmZOviCJ';
+  const SB_BUCKET = 'cat-photos';
   const SB_STORE = 'gcw_sb_session_v1';
+  const SB_TIMEOUT = 14000;
+
+  function sbFetch(url, opt, ms){
+    const controller = new AbortController();
+    const timer = setTimeout(function(){ controller.abort(); }, ms || SB_TIMEOUT);
+    return fetch(url, Object.assign({}, opt, { signal: controller.signal })).catch(function(err){
+      if(err && err.name === 'AbortError') throw new Error('请求超时');
+      throw err;
+    }).finally(function(){ clearTimeout(timer); });
+  }
 
   let sbSession = null;
   try{ sbSession = JSON.parse(localStorage.getItem(SB_STORE) || 'null'); }catch(e){}
@@ -1520,11 +1589,11 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   async function sbRefresh(){
     if(!sbSession || !sbSession.refresh_token) return false;
     try{
-      const r = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+      const r = await sbFetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
         method:'POST',
         headers:{ apikey:SB_KEY, 'Content-Type':'application/json' },
         body: JSON.stringify({ refresh_token: sbSession.refresh_token })
-      });
+      }, 10000);
       if(!r.ok) return false;
       sbSetSession(await r.json());
       return true;
@@ -1545,7 +1614,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(token) h.Authorization = 'Bearer ' + token;
     if(opt.body !== undefined) h['Content-Type'] = 'application/json';
     Object.keys(opt.headers || {}).forEach(function(k){ h[k] = opt.headers[k]; });
-    const r = await fetch(SB_URL + path, {
+    const r = await sbFetch(SB_URL + path, {
       method: opt.method || 'GET',
       headers: h,
       body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined
@@ -1564,7 +1633,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   }
 
   async function sbAuth(path, body, method){
-    const r = await fetch(SB_URL + '/auth/v1/' + path, {
+    const r = await sbFetch(SB_URL + '/auth/v1/' + path, {
       method: method || 'POST',
       headers:{ apikey:SB_KEY, 'Content-Type':'application/json' },
       body: body ? JSON.stringify(body) : undefined
@@ -1576,6 +1645,104 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       throw new Error(msg);
     }
     return d;
+  }
+
+  /* ================= Storage 图片 ================= */
+  function isDataImage(v){
+    return /^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(String(v || ''));
+  }
+  function storageExt(mime){
+    mime = String(mime || '').toLowerCase();
+    if(mime.indexOf('png') >= 0) return 'png';
+    if(mime.indexOf('webp') >= 0) return 'webp';
+    if(mime.indexOf('gif') >= 0) return 'gif';
+    return 'jpg';
+  }
+  function dataUrlBlob(dataUrl){
+    const comma = dataUrl.indexOf(',');
+    if(comma < 0) throw new Error('图片数据不完整');
+    const meta = dataUrl.slice(5, comma);
+    const mime = (meta.split(';')[0] || 'image/jpeg').toLowerCase();
+    const bin = atob(dataUrl.slice(comma + 1));
+    const bytes = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return { blob:new Blob([bytes], { type:mime }), mime:mime };
+  }
+  function thumbDataUrl(dataUrl, maxSide, quality){
+    return new Promise(function(resolve, reject){
+      const im = new Image();
+      im.onload = function(){
+        try{
+          const scale = Math.min(1, (maxSide || 360) / Math.max(im.width, im.height));
+          const w = Math.max(1, Math.round(im.width * scale));
+          const h = Math.max(1, Math.round(im.height * scale));
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(im, 0, 0, w, h);
+          resolve(cv.toDataURL('image/jpeg', quality || 0.68));
+        }catch(err){ reject(err); }
+      };
+      im.onerror = function(){ reject(new Error('图片解码失败')); };
+      im.src = dataUrl;
+    });
+  }
+  function storagePublicUrl(path){
+    return SB_URL + '/storage/v1/object/public/' + SB_BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/');
+  }
+  async function sbUploadObject(path, blob, contentType){
+    const token = await sbToken();
+    if(!token || !sbSession || !sbSession.user) throw new Error('登录后才能上传图片');
+    const r = await sbFetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/'), {
+      method:'POST',
+      headers:{
+        apikey:SB_KEY,
+        Authorization:'Bearer ' + token,
+        'Content-Type':contentType || 'image/jpeg'
+      },
+      body:blob
+    }, 50000);
+    if(!r.ok){
+      let msg = '';
+      try{ const d = await r.json(); msg = d.message || d.error || ''; }catch(e){}
+      throw new Error(msg || ('图片上传失败 HTTP ' + r.status));
+    }
+    return storagePublicUrl(path);
+  }
+  async function uploadImageToStorage(value, kind){
+    const raw = String(value || '');
+    if(!isDataImage(raw)) return raw;
+    const user = currentUser();
+    if(!user) throw new Error('登录后才能上传图片');
+    const parsed = dataUrlBlob(raw);
+    const ext = storageExt(parsed.mime);
+    const leaf = uid('img') + '.' + ext;
+    const path = user.id + '/' + String(kind || 'photo').replace(/[^a-z0-9_-]/gi, '') + '/' + leaf;
+    const fullUrl = await sbUploadObject(path, parsed.blob, parsed.mime);
+    let thumbUrl = '';
+    try{
+      const thumb = await thumbDataUrl(raw, 360, 0.68);
+      const thumbPath = path.replace(/\.[a-z0-9]+$/i, '-thumb.jpg');
+      thumbUrl = await sbUploadObject(thumbPath, dataUrlBlob(thumb).blob, 'image/jpeg');
+    }catch(e){ console.warn('thumbnail skipped', e); }
+    return fullUrl + (thumbUrl ? '#thumb' : '');
+  }
+  async function uploadImagesForStorage(list, kind){
+    const out = [];
+    for(let i = 0; i < (list || []).length; i++){
+      out.push(await uploadImageToStorage(list[i], kind));
+    }
+    return out;
+  }
+  async function uploadWithToast(list, kind){
+    try{
+      return await uploadImagesForStorage(list, kind);
+    }catch(e){
+      toast('图片上传失败：' + (e.message || '网络异常') + '。照片还在，检查网络后再试一次');
+      return null;
+    }
   }
 
   let DB = { users:[], animals:[], comments:{}, content:{}, images:{}, edits:{}, deleted:[], ownAnimals:[], messages:[], meta:{} };
@@ -1618,8 +1785,14 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   }
 
   async function sbLoadDB(){
-    const read = function(path){ return sbReq(path).catch(function(){ return []; }); };
-    const res = await Promise.all([
+    const failures = [];
+    const read = function(path){
+      return sbReq(path).catch(function(err){
+        failures.push({ path:path, error:err });
+        return [];
+      });
+    };
+    const reqs = [
       read('/rest/v1/animals?select=*'),
       read('/rest/v1/comments?select=*'),
       read('/rest/v1/own_animals?select=*'),
@@ -1627,9 +1800,11 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       read('/rest/v1/deleted?select=*'),
       read('/rest/v1/content?select=*'),
       read('/rest/v1/images?select=*'),
-      read('/rest/v1/settings?select=*'),
-      read('/rest/v1/messages?select=*&order=created_at.desc')
-    ]);
+      read('/rest/v1/settings?select=*')
+    ];
+    // 匿名启动不请求 messages：该表只对本人或管理员开放，匿名读会 401。
+    reqs.push(sbSession ? read('/rest/v1/messages?select=*&order=created_at.desc') : Promise.resolve([]));
+    const res = await Promise.all(reqs);
     const animals = res[0] || [], comments = res[1] || [], own = res[2] || [], edits = res[3] || [];
     const deleted = res[4] || [], content = res[5] || [], images = res[6] || [], settings = res[7] || [], messages = res[8] || [];
 
@@ -1656,10 +1831,14 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     let profiles = [];
     if(sbSession){
       try{ profiles = await sbReq('/rest/v1/profiles?select=*&order=joined_at.asc'); }
-      catch(e){ if(/JWT|token|401/i.test(e.message)) sbSetSession(null); }
+      catch(e){
+        failures.push({ path:'/rest/v1/profiles', error:e });
+        if(/JWT|token|401/i.test(e.message)) sbSetSession(null);
+      }
     }
     DB.users = sbUsersFrom(profiles);
     SYNC_BASE = sbSnapshot();
+    return failures;
   }
 
   async function sbPush(table, idCol, cur, base, wrap){
@@ -1706,6 +1885,89 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     }
   }
 
+  function imageSlotList(){
+    const slots = [];
+    const add = function(obj, key, index, kind){
+      if(!obj) return;
+      const v = index === null ? obj[key] : (obj[key] && obj[key][index]);
+      if(!isDataImage(v)) return;
+      slots.push({
+        kind:kind,
+        get:function(){ return index === null ? obj[key] : obj[key][index]; },
+        set:function(url){ if(index === null) obj[key] = url; else obj[key][index] = url; }
+      });
+    };
+    const addRecord = function(rec, kind){
+      if(!rec) return;
+      add(rec, 'img', null, kind);
+      if(Array.isArray(rec.imgs)){ rec.imgs.forEach(function(_, i){ add(rec, 'imgs', i, kind); }); }
+    };
+    (DB.ownAnimals || []).forEach(function(a){ addRecord(a, 'archive'); });
+    (DB.animals || []).forEach(function(a){ addRecord(a, 'submission'); });
+    Object.keys(DB.edits || {}).forEach(function(k){ addRecord(DB.edits[k], 'edit'); });
+    Object.keys(DB.comments || {}).forEach(function(k){
+      (DB.comments[k] || []).forEach(function(c){
+        if(!c || !Array.isArray(c.photos)) return;
+        c.photos.forEach(function(_, i){ add(c, 'photos', i, 'comment'); });
+      });
+    });
+    Object.keys(DB.images || {}).forEach(function(k){
+      if(isDataImage(DB.images[k])){
+        slots.push({
+          kind:'site',
+          get:function(){ return DB.images[k]; },
+          set:function(url){ DB.images[k] = url; }
+        });
+      }
+    });
+    return slots;
+  }
+  function dataImageCount(){
+    const uniq = new Set();
+    imageSlotList().forEach(function(s){ const v = s.get(); if(v) uniq.add(v); });
+    return uniq.size;
+  }
+
+  async function migrateImagesToStorage(){
+    const u = currentUser();
+    if(!isAdminUser(u)){ toast('只有管理员能迁移图片'); return; }
+    const slots = imageSlotList();
+    if(!slots.length){ toast('没有需要迁移的 base64 图片'); return; }
+    const uniq = new Set();
+    slots.forEach(function(s){ const v = s.get(); if(v) uniq.add(v); });
+    const total = uniq.size;
+    if(!window.confirm('把 ' + total + ' 张历史 base64 图片上传到 Supabase Storage，并把档案里的图片地址换成 CDN 链接？原图只上传一次，缩略图会另外生成。')) return;
+    const btn = $('#migrateImagesBtn');
+    const oldLabel = btn ? btn.textContent : '';
+    if(btn){ btn.disabled = true; btn.textContent = '迁移中 0/' + total; }
+    const uploaded = new Map();
+    let done = 0;
+    try{
+      for(let i = 0; i < slots.length; i++){
+        const old = slots[i].get();
+        if(!isDataImage(old)) continue;
+        if(!uploaded.has(old)){
+          const url = await uploadImageToStorage(old, slots[i].kind);
+          uploaded.set(old, url);
+          done++;
+          if(btn) btn.textContent = '迁移中 ' + done + '/' + total;
+        }
+        slots[i].set(uploaded.get(old));
+      }
+      if(!await saveDB()){
+        toast('图片已上传，但写回档案失败，请稍后重试；已上传的原图会保留在 Storage');
+        return;
+      }
+      toast('已迁移 ' + total + ' 张图片到 Storage，之后图片走 CDN');
+      refreshAll();
+      renderAccount();
+    }catch(e){
+      toast('迁移中断：' + (e.message || '网络异常') + '。已完成的图片会保留，刷新后可重试');
+    }finally{
+      if(btn){ btn.disabled = false; btn.textContent = oldLabel || '迁移历史图片到 Storage'; }
+    }
+  }
+
   function currentUser(){
     if(!sbSession || !sbSession.user) return null;
     return DB.users.filter(function(u){ return u.id === sbSession.user.id; })[0] || null;
@@ -1719,6 +1981,10 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     }
     sbSetSession(null);
     DB.users = [];
+    DB.messages = [];
+    pending.submit = [];
+    pending.comment = {};
+    pending.photoRequest = {};
     updateNavAccount();
   }
 
@@ -1767,10 +2033,18 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     return (own.length ? own : (a.img ? [a.img] : [])).concat(approvedRequestPhotos(a.id)).filter(Boolean);
   }
   function imgSrcOf(v){
-    v = v || '';
+    v = String(v || '').replace(/#thumb$/, '');
     if(!v) return NO_IMG;
     if(v.indexOf('data:') === 0 || v.indexOf('http') === 0 || v.indexOf('assets/') === 0) return v;
     return 'assets/' + v;
+  }
+  function thumbSrcOf(v){
+    const raw = String(v || '');
+    if(raw.indexOf('#thumb') < 0) return imgSrcOf(raw);
+    const full = imgSrcOf(raw);
+    const m = full.match(/^(.*)\.([a-z0-9]+)$/i);
+    if(m) return m[1] + '-thumb.jpg';
+    return full;
   }
   function imgSrc(a){ return imgSrcOf(animalImgs(a)[0]); }
   function formPhotos(a){
@@ -1797,7 +2071,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       .map(function(c){ return Object.assign({}, c, {seed:true}); });
   }
   function regularComments(id){
-    return (DB.comments[id] || []).filter(function(c){ return c.type !== 'photo_request'; });
+    return (DB.comments[id] || []).filter(function(c){ return c.type !== 'photo_request' && c.type !== 'info_request'; });
   }
   function commentTimestamp(c){
     if(c && c.createdAt) return Number(c.createdAt) || 0;
@@ -1830,6 +2104,50 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     });
     return out.sort(function(a,b){ return String(b.at).localeCompare(String(a.at)); });
   }
+  function infoRequests(){
+    const out = [];
+    Object.keys(DB.comments || {}).forEach(function(id){
+      (DB.comments[id] || []).forEach(function(c){
+        if(c.type === 'info_request') out.push(Object.assign({}, c, { animalId:id }));
+      });
+    });
+    return out.sort(function(a,b){ return String(b.at).localeCompare(String(a.at)); });
+  }
+  const INFO_FIELD_LABELS = {
+    name:'名字', species:'物种', sex:'性别', age:'年龄', neuter:'绝育',
+    status:'状态', place:'常出没', since:'首次记录', line:'一句话',
+    traits:'标签', story:'故事', logs:'值班记录'
+  };
+  const INFO_FIELD_KEYS = Object.keys(INFO_FIELD_LABELS);
+  function infoSnapshot(a){
+    return {
+      name:a.name || '', species:a.species || 'cat', sex:a.sex || '未知',
+      age:a.age || '', neuter:a.neuter || '未知', status:a.status || '健康',
+      place:a.place || '', since:a.since || '', line:a.line || '',
+      traits:(a.traits || []).slice(),
+      story:(a.story || []).slice(),
+      logs:(a.logs || []).map(function(l){ return { d:l.d || '', t:l.t || '' }; })
+    };
+  }
+  function infoValueText(key, val){
+    if(key === 'traits') return (val || []).join('，') || '空';
+    if(key === 'story') return (val || []).join('\n') || '空';
+    if(key === 'logs') return (val || []).map(function(l){ return (l.d || '') + ' · ' + (l.t || ''); }).join('\n') || '空';
+    if(key === 'species') return SPECIES_CN[val] || val || '空';
+    return String(val === undefined || val === null || val === '' ? '空' : val);
+  }
+  function infoDiffHTML(r){
+    const changes = r.changes || {}, originals = r.original || {};
+    const keys = INFO_FIELD_KEYS.filter(function(k){ return Object.prototype.hasOwnProperty.call(changes, k); });
+    if(!keys.length) return '<p class="m-note">没有记录到具体改动。</p>';
+    return '<div class="info-diff">' + keys.map(function(k){
+      const oldTxt = infoValueText(k, originals[k]);
+      const newTxt = infoValueText(k, changes[k]);
+      return '<div class="info-diff-row"><b>' + esc(INFO_FIELD_LABELS[k]) + '</b>' +
+        '<div><div class="old">' + esc(oldTxt).replace(/\n/g,'<br>') + '</div>' +
+        '<div class="new"><b>改为</b> ' + esc(newTxt).replace(/\n/g,'<br>') + '</div></div></div>';
+    }).join('') + '</div>';
+  }
   function animalName(id){
     const a = allAnimals().filter(function(x){ return x.id === id; })[0];
     return a ? a.name : id;
@@ -1856,7 +2174,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const cc = commentCount(a.id);
     return '<a class="card" href="#/animal/' + a.id + '" data-s="' + a.status + '">' +
       '<div class="card-media">' +
-        '<img src="' + imgSrc(a) + '" alt="' + esc(a.name) + '，' + SPECIES_CN[a.species] + '" loading="lazy">' +
+        '<img src="' + thumbSrcOf(imgSrc(a)) + '" alt="' + esc(a.name) + '，' + SPECIES_CN[a.species] + '" loading="lazy" decoding="async">' +
         '<span class="chip ' + STATUS_CLASS[a.status] + '"><i></i>' + a.status + '</span>' +
         (cc ? '<span class="card-cc">' + cc + ' 条留言</span>' : '') +
       '</div>' +
@@ -2032,7 +2350,9 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(btn){
       const u = currentUser();
       const unread = u ? unreadMessages(u) : 0;
-      btn.textContent = u ? (u.name + ' · 会员中心' + (unread ? ' (' + unread + ')' : '')) : '登录 / 注册';
+      btn.textContent = u ? (u.name + (unread ? ' · ' + unread + ' 条未读' : '')) : '登录 / 注册';
+      btn.title = u ? '进入会员中心' : '';
+      btn.setAttribute('aria-label', u ? '进入' + u.name + '的会员中心' : '登录或注册');
       btn.href = '#/account';
     }
     syncAboutVisibility();
@@ -2047,6 +2367,32 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
+
+  function showDataWarning(count){
+    let el = document.getElementById('dataWarning');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'dataWarning';
+      el.className = 'data-warning';
+      el.setAttribute('role', 'alert');
+      el.innerHTML = '<span></span><button type="button" data-data-reload>刷新重试</button>';
+      document.body.appendChild(el);
+      el.querySelector('[data-data-reload]').addEventListener('click', function(){ location.reload(); });
+    }
+    el.querySelector('span').textContent = '部分云端数据没加载（' + count + ' 项），当前页面可能不完整。请检查网络后刷新重试。';
+  }
+
+  function clearDataWarning(){
+    const el = document.getElementById('dataWarning');
+    if(el) el.remove();
+  }
+
+  function hideBootLoading(){
+    const el = document.getElementById('bootLoading');
+    if(!el) return;
+    el.classList.add('is-hidden');
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 350);
   }
 
   /* ================= 详情页 CTA ================= */
@@ -2082,7 +2428,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       '</div>' +
       (c.text ? '<p>' + esc(c.text) + '</p>' : '') +
       (c.photos && c.photos.length
-        ? '<div class="c-photos">' + c.photos.map(function(p){ return '<img src="' + p + '" alt="会员补充的照片" loading="lazy">'; }).join('') + '</div>'
+        ? '<div class="c-photos">' + c.photos.map(function(p){ return '<img src="' + thumbSrcOf(p) + '" alt="会员补充的照片" loading="lazy" decoding="async">'; }).join('') + '</div>'
         : '') +
     '</div>';
   }
@@ -2095,7 +2441,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       '</div>' +
       '<div class="cf-actions">' +
         '<label class="upload-sm">＋ 照片<input type="file" id="commentPhotos" accept="image/*" multiple></label>' +
-        '<span class="cf-hint">最多 2 张，自动压缩</span>' +
+        '<span class="cf-hint">最多 2 张，自动压缩；发布后即时公开</span>' +
         '<button class="btn btn-primary btn-sm" type="submit">发布</button>' +
       '</div>' +
       '<div class="thumbs" id="commentThumbs"></div>' +
@@ -2105,13 +2451,17 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   function commentsBlock(a){
     const cm = commentList(a.id);
     const u = currentUser();
+    const shown = cm.slice(0, COMMENT_PAGE);
     return '<div class="comments-block">' +
       '<div class="cb-head">' +
         '<h3 class="sub-h" id="commentsHead">留言与照片 <span class="count-badge">' + cm.length + '</span></h3>' +
-        '<p class="cb-hint">' + (u ? '以「' + esc(u.name) + '」的身份发布' : '登录后可以留言、补充照片') + '</p>' +
+        '<p class="cb-hint">' + (u ? '以「' + esc(u.name) + '」的身份发布 · 留言和照片即时公开；想让照片进档案相册，请用上方「补充档案照片」' : '登录后可以留言、补充照片') + '</p>' +
       '</div>' +
       (cm.length
-        ? '<div class="comments">' + cm.map(function(c){ return commentHTML(c, a.id, isAdminUser(u)); }).join('') + '</div>'
+        ? '<div class="comments" id="commentsList" data-animal="' + esc(a.id) + '">' + shown.map(function(c){ return commentHTML(c, a.id, isAdminUser(u)); }).join('') + '</div>' +
+          (cm.length > COMMENT_PAGE
+            ? '<button class="comments-more" type="button" data-comments-more="' + esc(a.id) + '">加载更多留言（还有 ' + (cm.length - COMMENT_PAGE) + ' 条）</button>'
+            : '')
         : '<p class="c-empty">还没有人留言。你可能是第一个见到它的人。</p>') +
       (u
         ? commentFormHTML(a, u)
@@ -2123,7 +2473,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const count = animalImgs(a).length;
     return '<div class="photo-apply" id="photoApply">' +
       '<h3>补充档案照片</h3>' +
-      '<p class="pa-lead">档案相册现在有 ' + count + ' 张照片。选好照片提交，管理员审核通过后会加到上方相册，不会混进留言。</p>' +
+      '<p class="pa-lead">档案相册现在有 ' + count + ' 张照片。选好照片提交，管理员审核通过后会加到上方相册；留言区照片发布后立即公开，不进相册。</p>' +
       (u
         ? '<form class="photo-apply-form" id="photoRequestForm" data-animal="' + esc(a.id) + '">' +
             '<div class="pa-actions">' +
@@ -2136,6 +2486,69 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
           '</form>'
         : '<div class="c-login"><a class="btn btn-ghost btn-sm" href="#/account">登录后申请补充照片</a></div>') +
     '</div>';
+  }
+
+  function infoRequestFormHTML(a, u){
+    const v = infoSnapshot(a);
+    const opt = function(list, cur){ return list.map(function(x){ return '<option' + (x === cur ? ' selected' : '') + '>' + x + '</option>'; }).join(''); };
+    const storyTxt = (v.story || []).join('\n');
+    const logsTxt = (v.logs || []).map(function(l){ return (l.d || '') + '|' + (l.t || ''); }).join('\n');
+    return '<div class="admin-modal" id="infoRequestModal" role="dialog" aria-modal="true" aria-label="补充档案信息">' +
+      '<form class="modal-card" id="infoRequestForm" data-animal="' + esc(a.id) + '">' +
+        '<div class="modal-head"><h3>补充「' + esc(a.name) + '」的档案信息</h3>' +
+          '<button type="button" class="modal-x" data-modal-close aria-label="关闭">×</button></div>' +
+        '<div class="modal-body">' +
+          '<p class="modal-photo-hint">只改需要纠正或补充的项，其他保持原样。提交后进入审核，管理员通过后才会更新档案。</p>' +
+          '<div class="modal-grid">' +
+            '<label class="mf"><span>名字</span><input name="name" value="' + esc(v.name) + '" maxlength="12"></label>' +
+            '<label class="mf"><span>物种</span><select name="species"><option value="cat"' + (v.species === 'cat' ? ' selected' : '') + '>猫</option><option value="dog"' + (v.species === 'dog' ? ' selected' : '') + '>狗</option></select></label>' +
+            '<label class="mf"><span>性别</span><select name="sex">' + opt(['母','公','未知'], v.sex) + '</select></label>' +
+            '<label class="mf"><span>年龄</span><input name="age" value="' + esc(v.age) + '" placeholder="如 1-2 岁"></label>' +
+            '<label class="mf"><span>绝育</span><select name="neuter">' + opt(['已绝育','未绝育','计划绝育','未知'], v.neuter) + '</select></label>' +
+            '<label class="mf"><span>状态</span><select name="status">' + opt(STATUS_ORDER, v.status) + '</select></label>' +
+            '<label class="mf"><span>常出没</span><input name="place" value="' + esc(v.place) + '" placeholder="如 一食堂后门"></label>' +
+            '<label class="mf"><span>首次记录</span><input name="since" value="' + esc(v.since) + '" placeholder="2026.11"></label>' +
+          '</div>' +
+          '<label class="mf wide"><span>一句话（卡片上显示）</span><input name="line" value="' + esc(v.line) + '"></label>' +
+          '<label class="mf wide"><span>标签（用逗号隔开）</span><input name="traits" value="' + esc((v.traits || []).join('，')) + '"></label>' +
+          '<label class="mf wide"><span>故事（每行一段）</span><textarea name="story" rows="5">' + esc(storyTxt) + '</textarea></label>' +
+          '<label class="mf wide"><span>值班记录（每行：日期|内容）</span><textarea name="logs" rows="3" placeholder="2026.11.20|食量正常，右前爪有浅口子">' + esc(logsTxt) + '</textarea></label>' +
+          '<label class="mf wide"><span>补充说明（可选）</span><textarea name="note" rows="2" placeholder="可以写：你为什么改这一项，或在哪里看到的。"></textarea></label>' +
+        '</div>' +
+        '<div class="modal-foot">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-modal-close>取消</button>' +
+          '<button type="submit" class="btn btn-primary btn-sm">提交审核</button>' +
+        '</div>' +
+      '</form>' +
+    '</div>';
+  }
+
+  function infoApplyBlock(a, u){
+    const pending = (DB.comments[a.id] || []).filter(function(c){ return c.type === 'info_request' && c.status === 'pending'; }).length;
+    return '<div class="photo-apply info-apply" id="infoApply">' +
+      '<h3>补充或纠正档案信息</h3>' +
+      '<p class="pa-lead">名字、性别、年龄、绝育状态、出没地点、首次记录、性格、故事和值班记录都可以补。提交后由管理员审核，通过后更新到上方档案。</p>' +
+      (pending ? '<p class="info-pending">已有 ' + pending + ' 条信息补充在审核中。审核结果会出现在会员中心收件箱。</p>' : '') +
+      (u
+        ? '<button class="btn btn-primary btn-sm" type="button" data-info-open="' + esc(a.id) + '">补充档案信息</button>'
+        : '<div class="c-login"><a class="btn btn-ghost btn-sm" href="#/account">登录后补充档案信息</a></div>') +
+    '</div>';
+  }
+
+  function openInfoEditor(id){
+    const u = currentUser();
+    if(!u){ toast('登录后才能补充档案信息'); location.hash = '#/account'; return; }
+    const a = allAnimals().filter(function(x){ return x.id === id; })[0];
+    if(!a){ toast('找不到这份档案'); return; }
+    const duplicate = (DB.comments[id] || []).some(function(c){
+      return c.type === 'info_request' && c.status === 'pending' && c.userId === u.id;
+    });
+    if(duplicate){ toast('你已有一条待审核的信息补充，等管理员处理后再提交'); return; }
+    closeModal();
+    document.body.insertAdjacentHTML('beforeend', infoRequestFormHTML(a, u));
+    activateModal($('#infoRequestModal'));
+    const first = $('#infoRequestForm input[name="name"]');
+    if(first) first.focus();
   }
 
   /* ================= 详情页 ================= */
@@ -2190,7 +2603,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
             '</figure>' +
             (photos.length > 1
               ? '<div class="detail-thumbs" aria-label="档案照片">' + visiblePhotos.map(function(p, i){
-                  return '<button class="detail-thumb' + (i === 0 ? ' is-on' : '') + '" type="button" data-detail-photo="' + i + '" data-detail-animal="' + esc(a.id) + '" title="查看第 ' + (i + 1) + ' 张照片"><img src="' + imgSrcOf(p) + '" alt="' + esc(a.name) + '的照片 ' + (i + 1) + '" loading="lazy"></button>';
+                  return '<button class="detail-thumb' + (i === 0 ? ' is-on' : '') + '" type="button" data-detail-photo="' + i + '" data-detail-animal="' + esc(a.id) + '" title="查看第 ' + (i + 1) + ' 张照片"><img src="' + thumbSrcOf(p) + '" alt="' + esc(a.name) + '的照片 ' + (i + 1) + '" loading="lazy" decoding="async"></button>';
                 }).join('') + '</div>'
               : '') +
             (photos.length > VISIBLE_DETAIL_PHOTOS
@@ -2214,6 +2627,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
           '</article>' +
         '</div>' +
         photoApplyBlock(a, currentUser()) +
+        infoApplyBlock(a, currentUser()) +
         commentsBlock(a) +
         (list.length > 1
           ? '<div class="pn">' +
@@ -2222,42 +2636,92 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
             '</div>'
           : '') +
       '</div>';
+    renderThumbs('comment', a.id);
+    renderThumbs('photoRequest', a.id);
   }
 
   function closePhotoGallery(){
     const m = $('#photoGalleryModal');
     if(m) m.remove();
+    syncModalLock();
+  }
+
+  function modalElements(){
+    return $$('.admin-modal, .photo-modal');
+  }
+
+  function syncModalLock(){
+    document.body.classList.toggle('is-modal-open', modalElements().length > 0);
+  }
+
+  function activateModal(root){
+    if(!root) return;
+    syncModalLock();
+    const focusables = root.querySelectorAll('input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), a[href]');
+    const first = focusables[0];
+    if(first){
+      try{ first.focus(); }catch(e){}
+      setTimeout(function(){ if(root.isConnected) first.focus(); }, 30);
+    }
   }
   function openPhotoGallery(animalId){
     const a = allAnimals().filter(function(x){ return x.id === animalId; })[0];
     const photos = a ? animalImgs(a) : [];
     if(!a || !photos.length) return;
     closePhotoGallery();
+    const shown = photos.slice(0, GALLERY_PAGE);
     const html = '<div class="photo-modal" id="photoGalleryModal" role="dialog" aria-modal="true" aria-label="' + esc(a.name) + '的全部照片">' +
       '<div class="photo-modal-card">' +
         '<div class="photo-modal-head"><h3>' + esc(a.name) + '的全部照片 <span>' + photos.length + ' 张</span></h3>' +
           '<button class="photo-modal-close" type="button" data-photo-gallery-close aria-label="关闭">×</button></div>' +
-        '<div class="photo-modal-grid">' + photos.map(function(src, i){
-          return '<button type="button" data-gallery-photo="' + i + '" data-gallery-animal="' + esc(a.id) + '" title="查看第 ' + (i + 1) + ' 张照片"><img src="' + imgSrcOf(src) + '" alt="' + esc(a.name) + '的照片 ' + (i + 1) + '" loading="lazy"></button>';
-        }).join('') + '</div>' +
+        '<div class="photo-modal-grid" id="photoGalleryGrid">' + shown.map(function(src, i){
+          return '<button type="button" data-gallery-photo="' + i + '" data-gallery-animal="' + esc(a.id) + '" title="查看第 ' + (i + 1) + ' 张照片"><img src="' + thumbSrcOf(src) + '" alt="' + esc(a.name) + '的照片 ' + (i + 1) + '" loading="lazy" decoding="async"></button>';
+        }).join('') +
+          (photos.length > GALLERY_PAGE
+            ? '<button class="photo-gallery-more" type="button" data-gallery-more="' + esc(a.id) + '">加载更多照片（还有 ' + (photos.length - GALLERY_PAGE) + ' 张）</button>'
+            : '') +
+        '</div>' +
       '</div>' +
     '</div>';
     document.body.insertAdjacentHTML('beforeend', html);
+    activateModal($('#photoGalleryModal'));
   }
 
   /* ================= 照片暂存 ================= */
-  const pending = { comment:[], submit:[], photoRequest:[] };
+  // 留言照片、补图照片按档案 id 分开存，避免从 A 猫切到 B 猫时把照片带过去。
+  const pending = { comment:{}, submit:[], photoRequest:{} };
 
-  function renderThumbs(kind){
+  function pendingList(kind, animalId){
+    if(kind === 'submit') return pending.submit;
+    const map = kind === 'comment' ? pending.comment : pending.photoRequest;
+    const key = String(animalId || '');
+    if(!map[key]) map[key] = [];
+    return map[key];
+  }
+
+  function clearPending(kind, animalId){
+    if(kind === 'submit'){ pending.submit = []; return; }
+    const map = kind === 'comment' ? pending.comment : pending.photoRequest;
+    delete map[String(animalId || '')];
+  }
+
+  function pendingAnimalId(box){
+    const form = box && box.closest ? box.closest('form') : null;
+    return form ? String(form.getAttribute('data-animal') || '') : '';
+  }
+
+  function renderThumbs(kind, animalId){
     const box = kind === 'comment' ? $('#commentThumbs')
       : kind === 'submit' ? $('#submitThumbs')
       : $('#photoRequestThumbs');
     if(!box) return;
-    box.innerHTML = pending[kind].map(function(src,i){
+    const key = kind === 'submit' ? '' : (typeof animalId !== 'undefined' ? animalId : pendingAnimalId(box));
+    box.innerHTML = pendingList(kind, key).map(function(src,i){
       return '<div class="thumb"><img src="' + src + '" alt="">' +
-        '<button type="button" class="thumb-x" data-rm="' + kind + '" data-idx="' + i + '" aria-label="移除照片">×</button></div>';
+        '<button type="button" class="thumb-x" data-rm="' + kind + '" data-idx="' + i + '" data-animal="' + esc(key) + '" aria-label="移除照片">×</button></div>';
     }).join('');
   }
+
 
   /* ================= 会员页 ================= */
   function authHTML(){
@@ -2270,7 +2734,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
           '<li><b>留言与补图</b><span>在任意一份档案下面更新近况、补充照片。</span></li>' +
           '<li><b>留下记录</b><span>你的留言会成为这只猫在校园里的一段证据。</span></li>' +
         '</ul>' +
-        '<p class="auth-tip">注册免费。提交的内容会先进入审核台，核实之后才会公开；邮箱不会显示在站内。</p>' +
+        '<p class="auth-tip">注册免费。新发现和补充到档案相册的照片会先审核；留言和留言照片发布后即时公开。邮箱不会显示在站内。</p>' +
       '</div>' +
       '<div class="auth-card">' +
         '<div class="auth-tabs">' +
@@ -2279,14 +2743,15 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         '</div>' +
         '<form class="auth-form" id="loginForm">' +
           '<label class="field"><span>邮箱</span><input name="email" type="email" required autocomplete="email" placeholder="you@cityu-dg.edu.cn"></label>' +
-          '<label class="field"><span>密码</span><input name="pass" type="password" required minlength="6" autocomplete="current-password" placeholder="至少 6 位"></label>' +
+          '<label class="field"><span>密码</span><div class="pw-wrap"><input id="loginPass" name="pass" type="password" required minlength="6" autocomplete="current-password" placeholder="至少 6 位"><button class="pw-toggle" type="button" data-pw-toggle="loginPass" aria-label="显示密码">显示</button></div></label>' +
           '<div class="form-msg" id="loginMsg"></div>' +
           '<button class="btn btn-primary" type="submit">登录</button>' +
         '</form>' +
         '<form class="auth-form" id="registerForm" hidden>' +
           '<label class="field"><span>昵称</span><input name="name" required maxlength="16" placeholder="站内显示的名字"></label>' +
           '<label class="field"><span>邮箱</span><input name="email" type="email" required autocomplete="email" placeholder="you@cityu-dg.edu.cn"></label>' +
-          '<label class="field"><span>密码</span><input name="pass" type="password" required minlength="6" autocomplete="new-password" placeholder="至少 6 位"></label>' +
+          '<label class="field"><span>密码</span><div class="pw-wrap"><input id="registerPass" name="pass" type="password" required minlength="6" autocomplete="new-password" placeholder="至少 6 位"><button class="pw-toggle" type="button" data-pw-toggle="registerPass" aria-label="显示密码">显示</button></div></label>' +
+          '<label class="field"><span>确认密码</span><div class="pw-wrap"><input id="registerPass2" name="pass2" type="password" required minlength="6" autocomplete="new-password" placeholder="再输入一次"><button class="pw-toggle" type="button" data-pw-toggle="registerPass2" aria-label="显示密码">显示</button></div></label>' +
           '<div class="form-msg" id="registerMsg"></div>' +
           '<button class="btn btn-primary" type="submit">注册</button>' +
           '<p class="auth-fine">用站长邮箱注册的账号会自动成为主管理员，可以审核、改站内内容，并给其他会员发次级管理员权限。其他邮箱注册的是普通会员。</p>' +
@@ -2317,17 +2782,246 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   }
 
   function photoRequestItemHTML(r){
-    const st = r.status === 'approved' ? '已通过' : (r.status === 'rejected' ? '已退回' : '待审核');
-    const cls = r.status === 'approved' ? 'ok' : (r.status === 'rejected' ? 'no' : '');
+    const st = r.status === 'approved' ? '已通过' : (r.status === 'rejected' ? '已退回' : (r.status === 'removed' ? '已撤下' : '待审核'));
+    const cls = r.status === 'approved' ? 'ok' : (r.status === 'rejected' || r.status === 'removed' ? 'no' : '');
     const imgs = (r.photos || []).slice(0, 3);
     return '<div class="admin-row">' +
-      '<div class="pr-thumbs">' + imgs.map(function(src){ return '<img src="' + imgSrcOf(src) + '" alt="">'; }).join('') +
+      '<div class="pr-thumbs">' + imgs.map(function(src){ return '<img src="' + thumbSrcOf(src) + '" alt="" loading="lazy" decoding="async">'; }).join('') +
         ((r.photos || []).length > 3 ? '<span class="pr-status">+' + (r.photos.length - 3) + '</span>' : '') + '</div>' +
       '<div class="ar-body"><b>' + esc(animalName(r.animalId)) + '</b><p class="ar-meta">' + esc(r.at) + ' · ' + st +
         (r.reviewNote ? ' · ' + esc(r.reviewNote) : '') + '</p></div>' +
       '<div class="ar-acts"><a class="mini-btn" href="#/animal/' + encodeURIComponent(r.animalId) + '">看档案</a>' +
         '<span class="pr-status ' + cls + '">' + st + '</span></div>' +
     '</div>';
+  }
+
+  function infoRequestItemHTML(r){
+    const st = r.status === 'approved' ? '已通过' : (r.status === 'rejected' ? '已退回' : '待审核');
+    const cls = r.status === 'approved' ? 'ok' : (r.status === 'rejected' ? 'no' : '');
+    const fields = Object.keys(r.changes || {}).map(function(k){ return INFO_FIELD_LABELS[k] || k; }).join('、');
+    return '<div class="admin-row">' +
+      '<div class="ar-body"><b>' + esc(animalName(r.animalId)) + ' · 档案信息</b>' +
+        '<p class="ar-meta">' + esc(r.at) + ' · ' + esc(fields || '没有记录字段') + ' · ' + st + '</p>' +
+        (r.reviewNote ? '<p class="ar-meta">' + esc(r.reviewNote) + '</p>' : '') +
+      '</div>' +
+      '<div class="ar-acts"><a class="mini-btn" href="#/animal/' + encodeURIComponent(r.animalId) + '">看档案</a>' +
+        '<span class="pr-status ' + cls + '">' + st + '</span></div>' +
+    '</div>';
+  }
+
+  function infoReviewCardHTML(r){
+    return '<div class="review-card info-review">' +
+      '<div class="review-body">' +
+        '<b>' + esc(animalName(r.animalId)) + ' · 档案信息补充</b>' +
+        '<span class="sub">由「' + esc(r.userName || '会员') + '」于 ' + esc(r.at || '') + ' 提交</span>' +
+        (r.note ? '<p>' + esc(r.note) + '</p>' : '<p>没有写补充说明。</p>') +
+        infoDiffHTML(r) +
+        '<div class="review-actions">' +
+          '<button class="btn btn-primary btn-sm" type="button" data-info-review="' + esc(r.id) + '" data-info-animal="' + esc(r.animalId) + '" data-info-act="approve">通过，更新档案</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-info-review="' + esc(r.id) + '" data-info-animal="' + esc(r.animalId) + '" data-info-act="reject">退回</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ================= 会员自己的全部记录 ================= */
+  const RECORD_KIND_LABELS = { comment:'留言', photo:'照片补充', info:'信息补充', submission:'新发现' };
+  let adminRecordFilter = 'all';
+
+  function memberRecordItems(u){
+    const out = [];
+    if(!u) return out;
+    Object.keys(DB.comments || {}).forEach(function(animalId){
+      (DB.comments[animalId] || []).forEach(function(c){
+        if(c.userId !== u.id) return;
+        const kind = c.type === 'photo_request' ? 'photo' : (c.type === 'info_request' ? 'info' : 'comment');
+        out.push({
+          kind:kind, animalId:animalId, item:c, userId:u.id,
+          userName:c.userName || u.name, at:c.at || '',
+          createdAt:Number(c.createdAt) || commentTimestamp(c)
+        });
+      });
+    });
+    (DB.animals || []).forEach(function(a){
+      if(a.byId !== u.id) return;
+      out.push({
+        kind:'submission', animalId:a.id, item:a, userId:u.id,
+        userName:a.byName || u.name, at:dateOnly(a.createdAt),
+        createdAt:Number(a.createdAt) || 0
+      });
+    });
+    return out.sort(function(a,b){ return b.createdAt - a.createdAt; });
+  }
+
+  function recordStatusInfo(item){
+    const it = item.item;
+    if(item.kind === 'comment') return { label:'已发布', cls:'ok' };
+    if(item.kind === 'submission'){
+      if(it.status === '已收录') return { label:'已收录', cls:'ok' };
+      if(it.status === '未通过') return { label:'未通过', cls:'no' };
+      return { label:'待核实', cls:'' };
+    }
+    if(it.status === 'approved') return { label:'已通过', cls:'ok' };
+    if(it.status === 'rejected') return { label:'已退回', cls:'no' };
+    if(it.status === 'removed') return { label:'已撤下', cls:'no' };
+    return { label:'待审核', cls:'' };
+  }
+
+  function recordWhenLabel(item){
+    if(item.at) return item.at;
+    if(item.createdAt) return dateTimeLabel(item.createdAt);
+    return '时间未记录';
+  }
+
+  function recordTargetName(item){
+    return item.kind === 'submission' ? (item.item.name || '未命名') : animalName(item.animalId);
+  }
+
+  function recordTargetHref(item){
+    if(item.kind === 'submission'){
+      if(item.item.status !== '已收录') return '';
+      return allAnimals().some(function(a){ return a.id === item.item.id; }) ? '#/animal/' + encodeURIComponent(item.item.id) : '';
+    }
+    return allAnimals().some(function(a){ return a.id === item.animalId; }) ? '#/animal/' + encodeURIComponent(item.animalId) : '';
+  }
+
+  function recordPhotosHTML(list){
+    const photos = (list || []).filter(Boolean);
+    if(!photos.length) return '';
+    const shown = photos.slice(0, 4);
+    return '<div class="record-thumbs">' + shown.map(function(src){
+      return '<img src="' + thumbSrcOf(src) + '" alt="记录照片" loading="lazy" decoding="async">';
+    }).join('') + (photos.length > shown.length ? '<span class="pr-status">+' + (photos.length - shown.length) + '</span>' : '') + '</div>';
+  }
+
+  function recordInfoLinesHTML(c){
+    const changes = c.changes || {};
+    const keys = INFO_FIELD_KEYS.filter(function(k){ return Object.prototype.hasOwnProperty.call(changes, k); });
+    if(!keys.length) return '<p class="record-text">没有记录具体字段。</p>';
+    return keys.map(function(k){
+      return '<div class="record-change"><b>' + esc(INFO_FIELD_LABELS[k] || k) + '：</b>' +
+        esc(infoValueText(k, changes[k])).replace(/\n/g,'<br>') + '</div>';
+    }).join('');
+  }
+
+  function recordBodyHTML(item){
+    const it = item.item;
+    if(item.kind === 'comment'){
+      return '<p class="record-text">' + esc(it.text || '只传了照片，没有写文字。') + '</p>' + recordPhotosHTML(it.photos);
+    }
+    if(item.kind === 'photo'){
+      return '<p class="record-text">' + esc(it.note || '没有写补充说明。') + '</p>' + recordPhotosHTML(it.photos);
+    }
+    if(item.kind === 'info'){
+      return '<p class="record-text">' + esc(it.note || '没有写补充说明。') + '</p>' + recordInfoLinesHTML(it);
+    }
+    return '<p class="record-text">' + esc(it.note || '没有写提交说明。') + '</p>' +
+      (it.place ? '<p class="record-text">见到的地方：' + esc(it.place) + '</p>' : '') +
+      recordPhotosHTML(it.imgs);
+  }
+
+  function recordMetaHTML(item, st){
+    const bits = [recordWhenLabel(item)];
+    if(item.kind === 'submission' && item.item.place) bits.push(item.item.place);
+    if(item.item.reviewNote) bits.push('审核备注：' + item.item.reviewNote);
+    return '<p class="record-meta">' + esc(bits.join(' · ')) + '</p>';
+  }
+
+  function recordItemHTML(item, opts){
+    opts = opts || {};
+    const st = recordStatusInfo(item);
+    const href = recordTargetHref(item);
+    const title = href
+      ? '<a href="' + href + '">' + esc(recordTargetName(item)) + '</a>'
+      : esc(recordTargetName(item));
+    const owner = opts.showOwner ? '<span class="record-owner">' + esc(item.userName || '会员') + '</span>' : '';
+    return '<div class="record-item">' +
+      '<span class="record-kind">' + esc(RECORD_KIND_LABELS[item.kind] || '记录') + '</span>' +
+      '<div class="record-main">' +
+        '<div class="record-title">' + title + owner + '</div>' +
+        recordBodyHTML(item) +
+        recordMetaHTML(item, st) +
+      '</div>' +
+      '<div class="record-side"><span class="pr-status ' + st.cls + '">' + st.label + '</span></div>' +
+    '</div>';
+  }
+
+  function recordSummaryHTML(items){
+    const count = { comment:0, photo:0, info:0, submission:0 };
+    items.forEach(function(x){ if(count[x.kind] !== undefined) count[x.kind]++; });
+    return '<div class="record-summary"><b>共 ' + items.length + ' 条</b>' +
+      '<span>留言 ' + count.comment + '</span><span>照片补充 ' + count.photo + '</span>' +
+      '<span>信息补充 ' + count.info + '</span><span>新发现 ' + count.submission + '</span></div>';
+  }
+
+  function recordListHTML(items, opts){
+    if(!items.length) return '<p class="m-empty">这里还没有记录。</p>';
+    return '<div class="record-list">' + items.map(function(x){ return recordItemHTML(x, opts); }).join('') + '</div>';
+  }
+
+  function memberRecordsBodyHTML(u){
+    const items = memberRecordItems(u);
+    return recordSummaryHTML(items) + recordListHTML(items);
+  }
+
+  function adminRecordItems(filter){
+    const users = filter === 'all'
+      ? (DB.users || [])
+      : (DB.users || []).filter(function(u){ return u.id === filter; });
+    const out = [];
+    users.forEach(function(u){ out.push.apply(out, memberRecordItems(u)); });
+    return out.sort(function(a,b){ return b.createdAt - a.createdAt; });
+  }
+
+  function adminRecordListHTML(){
+    const items = adminRecordItems(adminRecordFilter);
+    return recordListHTML(items, { showOwner:true });
+  }
+
+  function adminRecordsBlockHTML(){
+    const total = adminRecordItems('all').length;
+    let selected = adminRecordFilter;
+    if(selected !== 'all' && !(DB.users || []).some(function(u){ return u.id === selected; })) selected = 'all';
+    const options = '<option value="all"' + (selected === 'all' ? ' selected' : '') + '>全部会员（' + total + ' 条）</option>' +
+      (DB.users || []).map(function(u){
+        const n = memberRecordItems(u).length;
+        return '<option value="' + esc(u.id) + '"' + (selected === u.id ? ' selected' : '') + '>' + esc(u.name) + '（' + n + ' 条）</option>';
+      }).join('');
+    return '<div class="m-block" id="adminRecordsBlock">' +
+      '<h3>会员记录 <span class="count-badge">' + total + '</span></h3>' +
+      '<p class="m-hint">管理员和次级管理员可以在这里查看所有会员的留言、照片补充、信息补充和新发现提交；普通会员只能在自己的「我的全部记录」里看到自己的。</p>' +
+      '<div class="record-filter"><span>查看</span><select id="adminRecordUser">' + options + '</select></div>' +
+      '<div class="admin-list" id="adminRecordList">' + adminRecordListHTML() + '</div>' +
+    '</div>';
+  }
+
+  function openRecordsModal(userId){
+    const viewer = currentUser();
+    if(!viewer){ toast('登录后才能查看记录'); location.hash = '#/account'; return; }
+    let target = viewer;
+    if(userId && userId !== viewer.id){
+      if(!isAdminUser(viewer)){ toast('你只能查看自己的记录'); return; }
+      target = (DB.users || []).filter(function(u){ return u.id === userId; })[0];
+      if(!target){ toast('找不到这位会员'); return; }
+    }
+    closeModal();
+    const own = target.id === viewer.id;
+    const heading = own ? '我的全部记录' : '会员「' + target.name + '」的全部记录';
+    const hint = own
+      ? '这里只显示你自己的留言、照片补充、信息补充和新发现提交。'
+      : '管理员视图：只显示「' + target.name + '」提交的内容，其他会员看不到这里。';
+    const html = '<div class="admin-modal records-modal" id="recordsModal" role="dialog" aria-modal="true" aria-label="' + esc(heading) + '">' +
+      '<div class="modal-card">' +
+        '<div class="modal-head"><h3>' + esc(heading) + '</h3>' +
+          '<button type="button" class="modal-x" data-modal-close aria-label="关闭">×</button></div>' +
+        '<div class="modal-body"><p class="modal-photo-hint">' + esc(hint) + '</p>' +
+          memberRecordsBodyHTML(target) +
+        '</div>' +
+        '<div class="modal-foot"><button type="button" class="btn btn-ghost btn-sm" data-modal-close>关闭</button></div>' +
+      '</div>' +
+    '</div>';
+    document.body.insertAdjacentHTML('beforeend', html);
+    activateModal($('#recordsModal'));
   }
 
   function reviewHTML(){
@@ -2352,7 +3046,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const photoPend = photoRequests().filter(function(c){ return c.status === 'pending'; });
     const photoCards = photoPend.length ? photoPend.map(function(c){
       return '<div class="review-card">' +
-        '<div class="review-photos">' + (c.photos || []).map(function(src){ return '<img src="' + imgSrcOf(src) + '" alt="">'; }).join('') + '</div>' +
+        '<div class="review-photos">' + (c.photos || []).map(function(src){ return '<img src="' + thumbSrcOf(src) + '" alt="" loading="lazy" decoding="async">'; }).join('') + '</div>' +
         '<div class="review-body">' +
           '<b>' + esc(animalName(c.animalId)) + ' · 补充照片</b>' +
           '<span class="sub">由「' + esc(c.userName || '会员') + '」于 ' + esc(c.at || '') + ' 提交</span>' +
@@ -2364,6 +3058,23 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         '</div>' +
       '</div>';
     }).join('') : '<p class="m-empty">目前没有待审核的照片申请。</p>';
+    const photoApproved = photoRequests().filter(function(c){ return c.status === 'approved'; });
+    const photoApprovedCards = photoApproved.length ? photoApproved.map(function(c){
+      return '<div class="review-card">' +
+        '<div class="review-photos">' + (c.photos || []).map(function(src){ return '<img src="' + thumbSrcOf(src) + '" alt="" loading="lazy" decoding="async">'; }).join('') + '</div>' +
+        '<div class="review-body">' +
+          '<b>' + esc(animalName(c.animalId)) + ' · 已通过</b>' +
+          '<span class="sub">由「' + esc(c.userName || '会员') + '」于 ' + esc(c.at || '') + ' 提交 · 已加入相册</span>' +
+          (c.note ? '<p>' + esc(c.note) + '</p>' : '<p>没有写补充说明。</p>') +
+          '<div class="review-actions">' +
+            '<a class="btn btn-ghost btn-sm" href="#/animal/' + encodeURIComponent(c.animalId) + '">看档案</a>' +
+            '<button class="btn btn-ghost btn-sm" type="button" data-photo-remove="' + esc(c.id) + '" data-photo-animal="' + esc(c.animalId) + '">撤下</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('') : '<p class="m-empty">目前没有已通过的补充照片。通过后会在这里出现，可随时撤下。</p>';
+    const infoPend = infoRequests().filter(function(c){ return c.status === 'pending'; });
+    const infoCards = infoPend.length ? infoPend.map(infoReviewCardHTML).join('') : '<p class="m-empty">目前没有待审核的档案信息补充。</p>';
 
     return '<div class="review">' +
       '<div class="m-block">' +
@@ -2373,8 +3084,14 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       '</div>' +
       '<div class="m-block">' +
         '<h3>照片申请 <span class="count-badge">' + photoPend.length + '</span></h3>' +
-        '<p class="m-hint">会员给已有档案补充的照片先放这里。通过后会进入该档案的相册，退回后只在会员中心留一条状态。</p>' +
+        '<p class="m-hint">会员给已有档案补充的照片先放这里。通过后会进入该档案的相册，退回后只在会员中心留一条状态。已通过的照片可以在这里撤下。</p>' +
         photoCards +
+        photoApprovedCards +
+      '</div>' +
+      '<div class="m-block">' +
+        '<h3>档案信息补充 <span class="count-badge">' + infoPend.length + '</span></h3>' +
+        '<p class="m-hint">会员提交的字段纠正和补充先放这里。通过后会直接写入对应档案；退回时写一句原因，会员能在收件箱看到。</p>' +
+        infoCards +
       '</div>' +
     '</div>';
   }
@@ -2382,7 +3099,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   function animalAdminRows(){
     return allAnimals().map(function(a){
       return '<div class="admin-row">' +
-        '<img class="m-thumb sm" src="' + imgSrc(a) + '" alt="">' +
+        '<img class="m-thumb sm" src="' + thumbSrcOf(imgSrc(a)) + '" alt="" loading="lazy" decoding="async">' +
         '<div class="ar-body"><b>' + esc(a.name) + '</b><p class="ar-meta">' + esc(a.status) + ' · ' + esc(a.place || '未填出没点') + ' · 最近被看见 ' + esc(latestSeenLabel(a.id)) + (a.updatedAt ? ' · 最近编辑 ' + esc(dateTimeLabel(a.updatedAt)) : '') + '</p></div>' +
         '<div class="ar-acts">' +
           '<button class="mini-btn" type="button" data-animal-edit="' + esc(a.id) + '">编辑</button>' +
@@ -2545,6 +3262,11 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
           '<button class="btn btn-ghost btn-sm" id="clearTextBtn" type="button">清除文字改动</button>' +
           '<button class="btn btn-ghost btn-sm" id="clearImgBtn" type="button">恢复默认图片</button>' +
         '</div>' +
+        (function(){
+          const n = dataImageCount();
+          return '<p class="m-hint" style="margin-top:16px">图片存储：' + (n ? '还有 ' + n + ' 张历史 base64 图片没迁到 Storage。迁移后档案 JSON 会变小，图片走 Supabase CDN，卡片和缩略图会用小图。' : '历史图片已经全部走 Storage/CDN。之后新上传的图会自动进 Storage。') + '</p>' +
+            (n ? '<div class="admin-actions"><button class="btn btn-ghost btn-sm" id="migrateImagesBtn" type="button">迁移历史图片到 Storage</button></div>' : '');
+        })() +
       '</div>' +
       (isOwner(u)
         ? '<div class="m-block">' +
@@ -2571,10 +3293,11 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const myComments = [];
     Object.keys(DB.comments).forEach(function(k){
       (DB.comments[k] || []).forEach(function(c){
-        if(c.userId === u.id && c.type !== 'photo_request') myComments.push(Object.assign({}, c, {animalId:k}));
+        if(c.userId === u.id && c.type !== 'photo_request' && c.type !== 'info_request') myComments.push(Object.assign({}, c, {animalId:k}));
       });
     });
     const myPhotoRequests = photoRequests().filter(function(c){ return c.userId === u.id; });
+    const myInfoRequests = infoRequests().filter(function(c){ return c.userId === u.id; });
     const photoCount = myComments.concat(myPhotoRequests).reduce(function(n,c){ return n + ((c.photos && c.photos.length) || 0); }, 0);
     const subList = mine.length
       ? mine.map(subItemHTML).join('')
@@ -2585,18 +3308,26 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const prList = myPhotoRequests.length
       ? myPhotoRequests.map(photoRequestItemHTML).join('')
       : '<p class="m-empty">还没有申请补充照片。打开一份档案，在相册上方可以提交。</p>';
+    const irList = myInfoRequests.length
+      ? myInfoRequests.map(infoRequestItemHTML).join('')
+      : '<p class="m-empty">还没有补充过档案信息。打开一份档案，在「补充或纠正档案信息」里提交。</p>';
     const review = isAdminUser(u) ? reviewHTML() : '';
+    const adminRecords = isAdminUser(u) ? adminRecordsBlockHTML() : '';
 
     return '<div class="member-head">' +
         '<div class="member-avatar">' + esc(u.name.slice(0,1)) + '</div>' +
         '<div class="member-id"><h2>' + esc(u.name) + (isAdminUser(u) ? '<span class="role-badge">' + roleLabel(u) + '</span>' : '') + '</h2>' +
           '<p>' + esc(u.email) + ' · ' + dateOnly(u.joinedAt) + ' 加入</p></div>' +
-        '<button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">退出登录</button>' +
+        '<div class="member-head-actions">' +
+          '<button class="btn btn-primary btn-sm" id="myRecordsBtn" type="button">我的全部记录</button>' +
+          '<button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">退出登录</button>' +
+        '</div>' +
       '</div>' +
       '<div class="member-stats">' +
         '<div><b>' + mine.length + '</b><span>提交</span></div>' +
         '<div><b>' + myComments.length + '</b><span>留言</span></div>' +
         '<div><b>' + photoCount + '</b><span>补充的照片</span></div>' +
+        '<div><b>' + myInfoRequests.length + '</b><span>信息补充</span></div>' +
       '</div>' +
       inboxHTML(u) +
       (isAdminUser(u) ? inboxComposeHTML(u) : '') +
@@ -2611,6 +3342,12 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         '<p class="m-hint">你申请加到档案相册的照片；管理员通过后才会出现在档案里。</p>' +
         prList +
       '</div>' +
+      '<div class="m-block">' +
+        '<h3>我的档案信息补充 <span class="count-badge">' + myInfoRequests.length + '</span></h3>' +
+        '<p class="m-hint">你提交的字段纠正和补充；管理员通过后会写入档案，审核结果也会进收件箱。</p>' +
+        irList +
+      '</div>' +
+      adminRecords +
       review +
       (isAdminUser(u) ? adminToolsHTML(u) : '') +
       '<p class="auth-fine" style="margin-top:26px">账号、档案、留言、审核和页面改动都存在云端，换设备用同一个邮箱登录就能接着用。</p>';
@@ -2620,7 +3357,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(!u){
       return '<p class="eyebrow">会员</p>' +
         '<h1>注册一个账号，<br>把它们的近况记下来</h1>' +
-        '<p class="page-lead">校园太大，值班同学一周只能走两趟。你路过时顺手拍的一张照片、写的一句近况，可能就是这只猫这一年最完整的记录。注册免费，提交的内容会先经过核实。</p>';
+        '<p class="page-lead">校园太大，值班同学一周只能走两趟。你路过时顺手拍的一张照片、写的一句近况，可能就是这只猫这一年最完整的记录。注册免费；留言即时公开，新发现和补充到相册的照片会先核实。</p>';
     }
     return '<p class="eyebrow">会员中心</p>' +
       '<h1>' + esc(u.name) + '的会员中心</h1>' +
@@ -2764,7 +3501,19 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         if(el.__snap !== undefined && html !== el.__snap){ DB.content[key] = html; n++; }
       });
       const imgN = Object.keys(pendingImgs).length;
-      Object.keys(pendingImgs).forEach(function(k){ DB.images[k] = pendingImgs[k]; });
+      if(imgN){
+        const pendingCopy = Object.assign({}, pendingImgs);
+        try{
+          for(const k of Object.keys(pendingImgs)){
+            DB.images[k] = await uploadImageToStorage(pendingImgs[k], 'site');
+          }
+        }catch(e){
+          pendingImgs = pendingCopy;
+          toast('页面图片上传失败：' + (e.message || '网络异常') + '。图片还在，检查网络后再保存');
+          return;
+        }
+      }
+      Object.keys(pendingImgs).forEach(function(k){ if(DB.images[k] === pendingImgs[k]) delete DB.images[k]; });
       pendingImgs = {};
       if(n || imgN){
         DB.content[SITE_META_KEY] = JSON.stringify({
@@ -2818,10 +3567,15 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   function closeModal(){
     const m = $('#adminModal');
     if(m) m.remove();
+    const i = $('#infoRequestModal');
+    if(i) i.remove();
+    const r = $('#recordsModal');
+    if(r) r.remove();
+    syncModalLock();
   }
   function animalPhotoGridHTML(photos){
     return (photos || []).map(function(src, i){
-      return '<div class="modal-photo-item"><img src="' + esc(imgSrcOf(src)) + '" alt="">' +
+      return '<div class="modal-photo-item"><img src="' + esc(thumbSrcOf(src)) + '" alt="" loading="lazy" decoding="async">' +
         (i === 0 ? '<span class="cover-tag">封面</span>' : '') +
         '<button type="button" class="thumb-x" data-animal-photo-rm="' + i + '" aria-label="移除第 ' + (i + 1) + ' 张照片">×</button></div>';
     }).join('') +
@@ -2839,6 +3593,16 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const storyTxt = (v.story || []).join('\n');
     const logsTxt = (v.logs || []).map(function(l){ return l.d + '|' + l.t; }).join('\n');
     const editLine = a && a.updatedAt ? '最近一次编辑：' + dateTimeLabel(a.updatedAt) + ' · ' + (a.updatedBy || '管理员') : '还没有编辑记录';
+    const approved = a ? photoRequests().filter(function(c){ return c.animalId === a.id && c.status === 'approved'; }) : [];
+    const approvedHTML = approved.length
+      ? '<div class="modal-photos approved-photo-list">' + approved.map(function(c){
+          return (c.photos || []).map(function(src){
+            return '<div class="modal-photo-item"><img src="' + thumbSrcOf(src) + '" alt="会员补充的已通过照片" loading="lazy" decoding="async">' +
+              '<button type="button" class="thumb-x" data-photo-remove="' + esc(c.id) + '" data-photo-animal="' + esc(a.id) + '" title="撤下这一组补充照片" aria-label="撤下这一组补充照片">×</button></div>';
+          }).join('');
+        }).join('') + '</div>' +
+        '<p class="modal-photo-hint">上面是会员补充、已通过审核的照片。它们不在可编辑的相片列表里，点 × 会把整组从档案相册撤下。</p>'
+      : '';
     return '<div class="admin-modal" id="adminModal">' +
       '<form class="modal-card" id="animalForm" data-id="' + esc(id) + '">' +
         '<div class="modal-head"><h3>' + (a ? '编辑档案' : '新增档案') + '</h3>' +
@@ -2847,6 +3611,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
           '<div class="modal-photos" id="animalPhotoGrid">' + animalPhotoGridHTML(formPhotos(v)) + '</div>' +
           '<input type="file" id="animalPhoto" accept="image/*" multiple hidden>' +
           '<p class="modal-photo-hint">第一张作为封面；档案相册不设张数上限，建议分批添加，图片多时保存会慢一点。</p>' +
+          approvedHTML +
           '<p class="modal-photo-hint">' + esc(editLine) + '</p>' +
           '<div class="modal-grid">' +
             '<label class="mf"><span>名字</span><input name="name" value="' + esc(v.name) + '" maxlength="12"></label>' +
@@ -2877,6 +3642,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(id && !a){ toast('找不到这份档案'); return; }
     closeModal();
     document.body.insertAdjacentHTML('beforeend', animalFormHTML(a));
+    activateModal($('#adminModal'));
     const f = $('#animalForm');
     if(f){
       f.__imgs = formPhotos(a);
@@ -2891,6 +3657,8 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const v = function(n){ return String(f.elements[n].value || '').trim(); };
     const name = v('name');
     if(!name){ toast('先给它一个名字'); return; }
+    const imgs = await uploadWithToast((f.__imgs || []).slice(), 'archive');
+    if(!imgs) return;
     const fields = {
       name:name, species:f.elements.species.value, sex:f.elements.sex.value,
       age:v('age') || '未知', neuter:f.elements.neuter.value, status:f.elements.status.value,
@@ -2902,25 +3670,40 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         return { d:(p[0] || '').trim(), t:(p[1] || p[0] || '').trim() };
       }) : [],
       featured: !!f.elements.featured.checked,
-      imgs: (f.__imgs || []).slice(),
-      img: (f.__imgs || [])[0] || '',
+      imgs: imgs.slice(),
+      img: imgs[0] || '',
       updatedAt: Date.now(),
       updatedBy: u.name
     };
     const id = f.getAttribute('data-id');
+    let rollback = function(){};
     if(id){
       const own = (DB.ownAnimals || []).filter(function(x){ return x.id === id; })[0];
       if(own){
+        const old = Object.assign({}, own);
+        rollback = function(){
+          Object.keys(own).forEach(function(k){ delete own[k]; });
+          Object.assign(own, old);
+        };
         Object.assign(own, fields);
       }else{
+        const old = Object.assign({}, DB.edits[id] || {});
+        rollback = function(){ DB.edits[id] = old; };
         DB.edits[id] = Object.assign({}, DB.edits[id] || {}, fields);
       }
     }else{
-      const newId = uid('a');
+      const row = Object.assign({ id:uid('a'), no:'', community:false }, fields);
       DB.ownAnimals = DB.ownAnimals || [];
-      DB.ownAnimals.push(Object.assign({ id:newId, no:'', community:false }, fields));
+      DB.ownAnimals.push(row);
+      rollback = function(){
+        const idx = DB.ownAnimals.indexOf(row);
+        if(idx >= 0) DB.ownAnimals.splice(idx, 1);
+      };
     }
-    if(!await saveDB()) return;
+    if(!await saveDB()){
+      rollback();
+      return;
+    }
     closeModal();
     toast(id ? '档案已更新' : '档案已新增');
     refreshAll();
@@ -2932,10 +3715,20 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const a = allAnimals().filter(function(x){ return x.id === id; })[0];
     if(!a) return;
     if(!window.confirm('确定删掉「' + a.name + '」这份档案？花名册里会立刻消失。')) return;
+    const oldDeleted = DB.deleted.slice();
     if(DB.deleted.indexOf(id) === -1) DB.deleted.push(id);
     const sub = DB.animals.filter(function(x){ return x.id === id; })[0];
+    const hadHidden = sub && Object.prototype.hasOwnProperty.call(sub, 'hidden');
+    const oldHidden = sub ? sub.hidden : undefined;
     if(sub) sub.hidden = true;
-    if(!await saveDB()) return;
+    if(!await saveDB()){
+      DB.deleted = oldDeleted;
+      if(sub){
+        if(hadHidden) sub.hidden = oldHidden;
+        else delete sub.hidden;
+      }
+      return;
+    }
     toast('档案已删除，可以在「恢复已删除的档案」里找回来');
     if(location.hash.indexOf('#/animal/' + encodeURIComponent(id)) === 0) location.hash = '#/animals';
     refreshAll();
@@ -3032,8 +3825,10 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     try{
       const d = await sbAuth('token?grant_type=password', { email:email, password:pass });
       sbSetSession(d);
-      await sbReloadUsers();
+      const failures = await sbLoadDB();
       updateNavAccount();
+      if(failures.length) showDataWarning(failures.length); else clearDataWarning();
+      if(!currentUser()){ formMsg('loginMsg', '登录成功，但会员资料没有同步，请刷新页面重试'); return; }
       toast('已登录，欢迎回来');
       renderAccount();
     }catch(e){
@@ -3046,10 +3841,12 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const name = String(f.elements.name.value || '').trim();
     const email = String(f.elements.email.value || '').trim().toLowerCase();
     const pass = String(f.elements.pass.value || '');
+    const pass2 = String(f.elements.pass2.value || '');
     if(name.length < 2){ formMsg('registerMsg','昵称至少两个字'); return; }
     if(name.length > 16){ formMsg('registerMsg','昵称最多 16 个字'); return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ formMsg('registerMsg','邮箱格式不太对'); return; }
     if(pass.length < 6){ formMsg('registerMsg','密码至少 6 位'); return; }
+    if(pass !== pass2){ formMsg('registerMsg','两次输入的密码不一致'); return; }
     try{
       const d = await sbAuth('signup', { email:email, password:pass, data:{ name:name } });
       const sess = d && d.access_token ? d : (d && d.session ? Object.assign({}, d.session, { user:d.user || d.session.user }) : null);
@@ -3058,10 +3855,12 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         return;
       }
       sbSetSession(sess);
-      await sbReloadUsers();
+      const failures = await sbLoadDB();
       const u = currentUser();
       updateNavAccount();
-      toast(u && u.role === 'owner' ? '注册成功。站长账号已激活，可以审核、改内容、授权次级管理员' : '注册成功，欢迎');
+      if(failures.length) showDataWarning(failures.length); else clearDataWarning();
+      if(!u){ toast('注册成功，但会员资料没有同步，请刷新页面重试'); return; }
+      toast(u.role === 'owner' ? '注册成功。站长账号已激活，可以审核、改内容、授权次级管理员' : '注册成功，欢迎');
       renderAccount();
     }catch(e){
       formMsg('registerMsg', sbErrText(e));
@@ -3080,15 +3879,21 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(pending.submit.length === 0){ toast('至少传一张照片'); return; }
     if(!f.elements.confirm.checked){ toast('请先勾选下面的确认'); return; }
 
+    const photos = await uploadWithToast(pending.submit.slice(), 'submission');
+    if(!photos) return;
     const sub = {
       id:uid('a'), name:name, species:f.elements.species.value, sex:f.elements.sex.value,
       age:v('age') || '未知', neuter:f.elements.neuter.value, place:place,
-      note:note, line:shortLine(note), imgs:pending.submit.slice(),
+      note:note, line:shortLine(note), imgs:photos,
       contact:v('contact'), byId:u.id, byName:u.name, createdAt:Date.now(),
       status:'待核实', reviewNote:'', seenAt:v('seenAt')
     };
     DB.animals.unshift(sub);
-    if(!await saveDB()) return;
+    if(!await saveDB()){
+      const idx = DB.animals.indexOf(sub);
+      if(idx >= 0) DB.animals.splice(idx, 1);
+      return;
+    }
     pending.submit = [];
     renderThumbs('submit');
     f.reset();
@@ -3104,14 +3909,22 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(!u){ toast('请先登录'); return; }
     const id = f.getAttribute('data-animal');
     const text = String(f.elements.text.value || '').trim();
-    if(!text && pending.comment.length === 0){ toast('写一句，或者传一张照片'); return; }
+    const picked = pendingList('comment', id).slice();
+    if(!text && picked.length === 0){ toast('写一句，或者传一张照片'); return; }
+    const photos = await uploadWithToast(picked, 'comment');
+    if(!photos) return;
     const list = DB.comments[id] || (DB.comments[id] = []);
-    list.unshift({
+    const comment = {
       id:uid('c'), userId:u.id, userName:u.name, at:dateOnly(Date.now()), createdAt:Date.now(),
-      text:text, photos:pending.comment.slice()
-    });
-    if(!await saveDB()) return;
-    pending.comment = [];
+      text:text, photos:photos
+    };
+    list.unshift(comment);
+    if(!await saveDB()){
+      const idx = list.indexOf(comment);
+      if(idx >= 0) list.splice(idx, 1);
+      return;
+    }
+    clearPending('comment', id);
     const commented = allAnimals().filter(function(a){ return a.id === id; })[0];
     await notifyInbox(u.id, '留言已发布', '你在「' + ((commented && commented.name) || '档案') + '」下的留言已经发布。', 'system');
     toast('已发布');
@@ -3127,8 +3940,10 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const u = currentUser();
     if(!u){ toast('请先登录'); return; }
     const id = f.getAttribute('data-animal');
-    const photos = pending.photoRequest.slice();
-    if(!photos.length){ toast('至少选一张照片'); return; }
+    const picked = pendingList('photoRequest', id).slice();
+    if(!picked.length){ toast('至少选一张照片'); return; }
+    const photos = await uploadWithToast(picked, 'photo');
+    if(!photos) return;
     const note = String(f.elements.note.value || '').trim();
     const list = DB.comments[id] || (DB.comments[id] = []);
     const req = {
@@ -3141,12 +3956,109 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       if(idx >= 0) list.splice(idx, 1);
       return;
     }
-    pending.photoRequest = [];
+    clearPending('photoRequest', id);
     const applied = allAnimals().filter(function(a){ return a.id === id; })[0];
     await notifyInbox(u.id, '补充照片申请已提交', '你给「' + ((applied && applied.name) || '档案') + '」补充的照片已经进入审核，管理员通过后会加进相册。', 'system');
     toast('照片申请已提交，等管理员审核');
     renderDetail(id);
     updateNavAccount();
+  }
+
+  async function handleInfoRequest(f){
+    const u = currentUser();
+    if(!u){ toast('请先登录'); return; }
+    const animalId = f.getAttribute('data-animal');
+    const a = allAnimals().filter(function(x){ return x.id === animalId; })[0];
+    if(!a){ toast('找不到这份档案'); return; }
+    const v = function(n){ return String(f.elements[n].value || '').trim(); };
+    const proposed = {
+      name:v('name'), species:f.elements.species.value, sex:f.elements.sex.value,
+      age:v('age') || '未知', neuter:f.elements.neuter.value, status:f.elements.status.value,
+      place:v('place'), since:v('since'), line:v('line'),
+      traits:v('traits') ? v('traits').split(/[，,、\s]+/).filter(Boolean).slice(0,6) : [],
+      story:v('story') ? v('story').split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean) : [],
+      logs:v('logs') ? v('logs').split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean).map(function(line){
+        const p = line.split('|');
+        return { d:(p[0] || '').trim(), t:(p[1] || p[0] || '').trim() };
+      }) : []
+    };
+    const base = infoSnapshot(a);
+    const changes = {}, original = {};
+    INFO_FIELD_KEYS.forEach(function(k){
+      if(JSON.stringify(proposed[k]) !== JSON.stringify(base[k])){
+        changes[k] = proposed[k];
+        original[k] = base[k];
+      }
+    });
+    if(!Object.keys(changes).length){ toast('没有改动，先改一项再提交'); return; }
+    if(!v('name')){ toast('名字不能留空'); return; }
+    const list = DB.comments[animalId] || (DB.comments[animalId] = []);
+    const req = {
+      id:uid('ir'), userId:u.id, userName:u.name, at:dateOnly(Date.now()), createdAt:Date.now(),
+      type:'info_request', status:'pending', changes:changes, original:original,
+      note:v('note'), reviewNote:''
+    };
+    list.unshift(req);
+    if(!await saveDB()){
+      const idx = list.indexOf(req);
+      if(idx >= 0) list.splice(idx, 1);
+      return;
+    }
+    closeModal();
+    await notifyInbox(u.id, '档案信息补充已提交', '你给「' + a.name + '」补充的档案信息已经进入审核，管理员通过后会更新到档案。', 'system');
+    toast('信息补充已提交，等管理员审核');
+    renderDetail(animalId);
+    updateNavAccount();
+  }
+
+  async function reviewInfoRequest(animalId, id, act){
+    const u = currentUser();
+    if(!isAdminUser(u)){ toast('只有管理员能审核档案信息'); return; }
+    const list = DB.comments[animalId] || [];
+    const req = list.filter(function(c){ return c.id === id && c.type === 'info_request'; })[0];
+    if(!req || req.status !== 'pending'){ toast('这条信息申请已经处理过了'); return; }
+    let note = '已通过审核，档案信息已更新';
+    if(act === 'reject'){
+      const reason = window.prompt('退回原因（可选，会员能看到）', '');
+      if(reason === null) return;
+      note = reason.trim() || '未通过审核';
+    }
+    const oldReq = { status:req.status, reviewNote:req.reviewNote, reviewedAt:req.reviewedAt, reviewedBy:req.reviewedBy };
+    const own = (DB.ownAnimals || []).filter(function(x){ return x.id === animalId; })[0];
+    const oldOwn = own ? JSON.parse(JSON.stringify(own)) : null;
+    const oldEdit = DB.edits[animalId] ? JSON.parse(JSON.stringify(DB.edits[animalId])) : null;
+    if(act === 'approve'){
+      const allowed = {};
+      INFO_FIELD_KEYS.forEach(function(k){
+        if(Object.prototype.hasOwnProperty.call(req.changes || {}, k)) allowed[k] = req.changes[k];
+      });
+      if(own){
+        Object.assign(own, allowed, { updatedAt:Date.now(), updatedBy:u.name });
+      }else{
+        DB.edits[animalId] = Object.assign({}, DB.edits[animalId] || {}, allowed, { updatedAt:Date.now(), updatedBy:u.name });
+      }
+    }
+    req.status = act === 'approve' ? 'approved' : 'rejected';
+    req.reviewNote = note;
+    req.reviewedAt = dateOnly(Date.now());
+    req.reviewedBy = u.name;
+    if(!await saveDB()){
+      Object.assign(req, oldReq);
+      if(own && oldOwn){
+        Object.keys(own).forEach(function(k){ if(!(k in oldOwn)) delete own[k]; });
+        Object.assign(own, oldOwn);
+      }
+      if(!own){ if(oldEdit) DB.edits[animalId] = oldEdit; else delete DB.edits[animalId]; }
+      return;
+    }
+    await notifyInbox(req.userId,
+      act === 'approve' ? '档案信息补充已通过' : '档案信息补充未通过',
+      '你给「' + animalName(animalId) + '」补充的档案信息' + (act === 'approve' ? '已经更新到档案。' : '没有通过：' + note),
+      'review');
+    toast(act === 'approve' ? '档案信息已更新' : '信息申请已退回');
+    renderAccount();
+    refreshAll();
+    if(location.hash.indexOf('#/animal/') === 0 && currentAnimalId) renderDetail(currentAnimalId);
   }
 
   async function reviewPhotoRequest(animalId, id, act){
@@ -3177,6 +4089,35 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     toast(act === 'approve' ? '照片已加入档案相册' : '照片申请已退回');
     renderAccount();
     if(currentAnimalId === animalId) renderDetail(animalId);
+    renderGrid();
+    renderFeatured();
+    refreshStats();
+  }
+
+  async function removeApprovedPhotoRequest(animalId, id){
+    const u = currentUser();
+    if(!isAdminUser(u)){ toast('只有管理员能撤下照片'); return; }
+    const list = DB.comments[animalId] || [];
+    const req = list.filter(function(c){ return c.id === id && c.type === 'photo_request'; })[0];
+    if(!req || req.status !== 'approved'){ toast('这条照片不在已通过状态'); return; }
+    if(!window.confirm('把这个照片申请从「' + animalName(animalId) + '」的档案相册撤下？会员会收到通知。')) return;
+    const old = { status:req.status, reviewNote:req.reviewNote, reviewedAt:req.reviewedAt, reviewedBy:req.reviewedBy };
+    req.status = 'removed';
+    req.reviewNote = '管理员已从档案相册撤下';
+    req.reviewedAt = dateOnly(Date.now());
+    req.reviewedBy = u.name;
+    if(!await saveDB()){
+      Object.assign(req, old);
+      return;
+    }
+    await notifyInbox(req.userId, '补充照片已从相册撤下',
+      '你给「' + animalName(animalId) + '」补充的照片已被管理员从档案相册撤下。如对审核有疑问，可以联系值班同学。',
+      'review');
+    const editorWasOpen = !!$('#adminModal');
+    toast('已从档案相册撤下');
+    renderAccount();
+    if(currentAnimalId === animalId) renderDetail(animalId);
+    if(editorWasOpen) openAnimalEditor(animalId);
     renderGrid();
     renderFeatured();
     refreshStats();
@@ -3281,7 +4222,11 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
 
     Object.keys(VIEWS).forEach(function(k){
       const el = document.getElementById(VIEWS[k]);
-      if(el) el.classList.toggle('is-active', k === view);
+      if(el){
+        const on = k === view;
+        el.classList.toggle('is-active', on);
+        el.hidden = !on;
+      }
     });
 
     if(view === 'animal') renderDetail(id);
@@ -3320,21 +4265,64 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
 
   window.addEventListener('hashchange', route);
 
+  function setFormBusy(f, busy){
+    const btn = f.querySelector('button[type="submit"]');
+    if(btn){
+      if(busy){
+        btn.__oldLabel = btn.textContent;
+        btn.textContent = '处理中…';
+        btn.disabled = true;
+      }else{
+        btn.disabled = false;
+        if(btn.__oldLabel) btn.textContent = btn.__oldLabel;
+      }
+    }
+    f.setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
+
+  async function runFormAction(f, action){
+    if(f.__busy) return;
+    f.__busy = true;
+    setFormBusy(f, true);
+    try{
+      await action();
+    }catch(err){
+      console.error(err);
+      toast((err && err.message) || '操作失败，请稍后再试');
+    }finally{
+      f.__busy = false;
+      setFormBusy(f, false);
+    }
+  }
+
   /* ================= 事件委托 ================= */
   document.addEventListener('submit', function(e){
     const f = e.target;
     if(!f || !f.id) return;
-    if(f.id === 'loginForm'){ e.preventDefault(); handleLogin(f); return; }
-    if(f.id === 'registerForm'){ e.preventDefault(); handleRegister(f); return; }
-    if(f.id === 'commentForm'){ e.preventDefault(); handleComment(f); return; }
-    if(f.id === 'photoRequestForm'){ e.preventDefault(); handlePhotoRequest(f); return; }
-    if(f.id === 'messageForm'){ e.preventDefault(); handleMessageSend(f); return; }
-    if(f.id === 'submitForm'){ e.preventDefault(); handleSubmit(f); return; }
-    if(f.id === 'animalForm'){ e.preventDefault(); handleAnimalForm(f); return; }
+    const actions = {
+      loginForm:handleLogin,
+      registerForm:handleRegister,
+      commentForm:handleComment,
+      photoRequestForm:handlePhotoRequest,
+      infoRequestForm:handleInfoRequest,
+      messageForm:handleMessageSend,
+      submitForm:handleSubmit,
+      animalForm:handleAnimalForm
+    };
+    const action = actions[f.id];
+    if(!action) return;
+    e.preventDefault();
+    runFormAction(f, function(){ return action(f); });
   });
 
   document.addEventListener('change', async function(e){
     const t = e.target;
+    if(t && t.id === 'adminRecordUser'){
+      adminRecordFilter = t.value || 'all';
+      const box = $('#adminRecordList');
+      if(box) box.innerHTML = adminRecordListHTML();
+      return;
+    }
     if(t && t.id === 'animalPhoto'){
       const f = $('#animalForm');
       if(!f) return;
@@ -3359,23 +4347,37 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     }
     if(!t || t.id !== 'commentPhotos' && t.id !== 'submitPhotos' && t.id !== 'photoRequestPhotos') return;
     const kind = t.id === 'commentPhotos' ? 'comment' : (t.id === 'submitPhotos' ? 'submit' : 'photoRequest');
+    const animalId = kind === 'submit' ? '' : pendingAnimalId(t);
     const max = kind === 'comment' ? MAX_COMMENT_PHOTOS : (kind === 'submit' ? MAX_SUBMIT_PHOTOS : MAX_PHOTO_REQUEST);
+    const list = pendingList(kind, animalId);
     const picked = Array.prototype.slice.call(t.files || []);
-    const files = picked.slice(0, Math.max(0, max - pending[kind].length));
+    const files = picked.slice(0, Math.max(0, max - list.length));
     if(picked.length > files.length) toast('最多 ' + max + ' 张，多出来的没加进来');
     for(let i=0;i<files.length;i++){
       try{
         const data = await shrinkImage(files[i]);
-        if(pending[kind].length < max) pending[kind].push(data);
+        if(list.length < max) list.push(data);
       }catch(err){
         toast('这张图读不出来，换一张试试');
       }
     }
     t.value = '';
-    renderThumbs(kind);
+    renderThumbs(kind, animalId);
   });
 
   document.addEventListener('click', async function(e){
+    const pw = e.target.closest('[data-pw-toggle]');
+    if(pw){
+      const input = document.getElementById(pw.getAttribute('data-pw-toggle'));
+      if(input){
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        pw.textContent = showing ? '显示' : '隐藏';
+        pw.setAttribute('aria-label', showing ? '显示密码' : '隐藏密码');
+      }
+      return;
+    }
+
     const tab = e.target.closest('.auth-tab');
     if(tab){
       $$('.auth-tab').forEach(function(t){ t.classList.toggle('is-on', t === tab); });
@@ -3403,18 +4405,59 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       return;
     }
 
+    const pd = e.target.closest('[data-photo-remove]');
+    if(pd){
+      removeApprovedPhotoRequest(pd.getAttribute('data-photo-animal'), pd.getAttribute('data-photo-remove'));
+      return;
+    }
+
     const rm = e.target.closest('.thumb-x');
     if(rm){
       const kind = rm.getAttribute('data-rm');
+      const animalId = rm.getAttribute('data-animal') || '';
       const idx = Number(rm.getAttribute('data-idx'));
-      if(pending[kind] && idx >= 0) pending[kind].splice(idx,1);
-      renderThumbs(kind);
+      const list = pendingList(kind, animalId);
+      if(idx >= 0) list.splice(idx,1);
+      renderThumbs(kind, animalId);
       return;
     }
 
     const galleryAll = e.target.closest('[data-detail-all]');
     if(galleryAll){
       openPhotoGallery(galleryAll.getAttribute('data-detail-all'));
+      return;
+    }
+    const cmMore = e.target.closest('[data-comments-more]');
+    if(cmMore){
+      const animalId = cmMore.getAttribute('data-comments-more');
+      const box = $('#commentsList');
+      if(!box) return;
+      const all = commentList(animalId);
+      const start = box.querySelectorAll('.comment').length;
+      const batch = all.slice(start, start + COMMENT_PAGE);
+      const u = currentUser();
+      batch.forEach(function(c){ box.insertAdjacentHTML('beforeend', commentHTML(c, animalId, isAdminUser(u))); });
+      const next = start + batch.length;
+      if(!batch.length || next >= all.length) cmMore.remove();
+      else cmMore.textContent = '加载更多留言（还有 ' + (all.length - next) + ' 条）';
+      return;
+    }
+    const galleryMore = e.target.closest('[data-gallery-more]');
+    if(galleryMore){
+      const animalId = galleryMore.getAttribute('data-gallery-more');
+      const a = allAnimals().filter(function(x){ return x.id === animalId; })[0];
+      const grid = $('#photoGalleryGrid');
+      if(!a || !grid) return;
+      const all = animalImgs(a);
+      const start = grid.querySelectorAll('[data-gallery-photo]').length;
+      const batch = all.slice(start, start + GALLERY_PAGE);
+      galleryMore.insertAdjacentHTML('beforebegin', batch.map(function(src, i){
+        const idx = start + i;
+        return '<button type="button" data-gallery-photo="' + idx + '" data-gallery-animal="' + esc(a.id) + '" title="查看第 ' + (idx + 1) + ' 张照片"><img src="' + thumbSrcOf(src) + '" alt="' + esc(a.name) + '的照片 ' + (idx + 1) + '" loading="lazy" decoding="async"></button>';
+      }).join(''));
+      const next = start + batch.length;
+      if(!batch.length || next >= all.length) galleryMore.remove();
+      else galleryMore.textContent = '加载更多照片（还有 ' + (all.length - next) + ' 张）';
       return;
     }
     if(e.target.closest('[data-photo-gallery-close]') || e.target.id === 'photoGalleryModal'){
@@ -3436,6 +4479,16 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       return;
     }
 
+    if(e.target.closest('#myRecordsBtn')){
+      const u = currentUser();
+      if(u) openRecordsModal(u.id);
+      return;
+    }
+    if(e.target.closest('.record-item a')){
+      closeModal();
+      return;
+    }
+
     if(e.target.closest('#logoutBtn')){
       clearSession();
       toast('已退出登录');
@@ -3446,6 +4499,13 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(e.target.closest('[data-modal-close]')){ closeModal(); return; }
     if(e.target.closest('#animalNewBtn')){ openAnimalEditor(null); return; }
     if(e.target.closest('#restoreAnimalsBtn')){ restoreDeletedAnimals(); return; }
+    const io = e.target.closest('[data-info-open]');
+    if(io){ openInfoEditor(io.getAttribute('data-info-open')); return; }
+    const ir = e.target.closest('[data-info-review]');
+    if(ir){
+      reviewInfoRequest(ir.getAttribute('data-info-animal'), ir.getAttribute('data-info-review'), ir.getAttribute('data-info-act'));
+      return;
+    }
     const ae = e.target.closest('[data-animal-edit]');
     if(ae){ openAnimalEditor(ae.getAttribute('data-animal-edit')); return; }
     const ad = e.target.closest('[data-animal-del]');
@@ -3472,6 +4532,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       return;
     }
     if(e.target.closest('#startEditBtn')){ enterEditMode(); return; }
+    if(e.target.closest('#migrateImagesBtn')){ migrateImagesToStorage(); return; }
     if(e.target.closest('#clearTextBtn')){
       if(!DB.content || !Object.keys(DB.content).length){ toast('还没有文字改动'); return; }
       if(window.confirm('清除所有页面文字改动，恢复成原始文案？')){
@@ -3597,22 +4658,59 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   }, true);
 
   /* ================= 启动 ================= */
-  (async function boot(){
-    try{
-      await sbLoadDB();
-    }catch(e){
-      toast('云端没连上：' + (e.message || '网络异常') + '。现在看到的是本地模板，改动存不进去。');
+  document.addEventListener('keydown', function(e){
+    const modals = modalElements();
+    if(!modals.length) return;
+    const m = modals[modals.length - 1];
+    if(e.key === 'Escape'){
+      e.preventDefault();
+      if(m.id === 'photoGalleryModal') closePhotoGallery();
+      else closeModal();
+      return;
     }
-    ceAssign();
-    ceApply();
-    updateNavAccount();
-    renderChips();
-    renderGrid();
-    refreshStats();
-    renderFeatured();
-    route();
-    if(location.hash === '#/account') renderAccount();
-    if(location.hash === '#/submit') syncSubmit();
+    if(e.key !== 'Tab') return;
+    const focusables = Array.prototype.filter.call(
+      m.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      function(el){ return el.offsetParent !== null; }
+    );
+    if(!focusables.length){ e.preventDefault(); return; }
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if(!m.contains(document.activeElement)){
+      e.preventDefault();
+      first.focus();
+      return;
+    }
+    if(e.shiftKey && document.activeElement === first){
+      e.preventDefault();
+      last.focus();
+    }else if(!e.shiftKey && document.activeElement === last){
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  (async function boot(){
+    let failures = [];
+    try{
+      try{
+        failures = await sbLoadDB();
+      }catch(e){
+        toast('云端没连上：' + (e.message || '网络异常') + '。现在看到的是本地模板，改动存不进去。');
+      }
+      if(failures.length) showDataWarning(failures.length); else clearDataWarning();
+      ceAssign();
+      ceApply();
+      updateNavAccount();
+      renderChips();
+      renderGrid();
+      refreshStats();
+      renderFeatured();
+      route();
+      if(location.hash === '#/account') renderAccount();
+      if(location.hash === '#/submit') syncSubmit();
+    }finally{
+      hideBootLoading();
+    }
   })();
 })();
 
