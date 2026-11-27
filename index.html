@@ -2174,7 +2174,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const cc = commentCount(a.id);
     return '<a class="card" href="#/animal/' + a.id + '" data-s="' + a.status + '">' +
       '<div class="card-media">' +
-        '<img src="' + thumbSrcOf(imgSrc(a)) + '" alt="' + esc(a.name) + '，' + SPECIES_CN[a.species] + '" loading="lazy" decoding="async">' +
+        '<img src="' + thumbSrcOf(animalImgs(a)[0]) + '" alt="' + esc(a.name) + '，' + SPECIES_CN[a.species] + '" loading="lazy" decoding="async">' +
         '<span class="chip ' + STATUS_CLASS[a.status] + '"><i></i>' + a.status + '</span>' +
         (cc ? '<span class="card-cc">' + cc + ' 条留言</span>' : '') +
       '</div>' +
@@ -3099,7 +3099,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   function animalAdminRows(){
     return allAnimals().map(function(a){
       return '<div class="admin-row">' +
-        '<img class="m-thumb sm" src="' + thumbSrcOf(imgSrc(a)) + '" alt="" loading="lazy" decoding="async">' +
+        '<img class="m-thumb sm" src="' + thumbSrcOf(animalImgs(a)[0]) + '" alt="" loading="lazy" decoding="async">' +
         '<div class="ar-body"><b>' + esc(a.name) + '</b><p class="ar-meta">' + esc(a.status) + ' · ' + esc(a.place || '未填出没点') + ' · 最近被看见 ' + esc(latestSeenLabel(a.id)) + (a.updatedAt ? ' · 最近编辑 ' + esc(dateTimeLabel(a.updatedAt)) : '') + '</p></div>' +
         '<div class="ar-acts">' +
           '<button class="mini-btn" type="button" data-animal-edit="' + esc(a.id) + '">编辑</button>' +
