@@ -290,6 +290,24 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(33px,4.2vw,55px);lin
 .detail-photo{position:relative;margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper-3);box-shadow:var(--shadow)}
 .detail-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .detail-photo .chip{top:14px;left:14px;font-size:12px;padding:5px 12px}
+.detail-thumbs{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.detail-thumb{width:54px;height:54px;padding:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--paper-3);cursor:pointer;opacity:.72;transition:.2s}
+.detail-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-thumb:hover,.detail-thumb.is-on{opacity:1;border-color:var(--moss)}
+.detail-thumb.is-on{box-shadow:0 0 0 2px rgba(47,79,58,.14)}
+.detail-gallery-more{margin-top:10px;border:1px solid var(--line);border-radius:5px;background:var(--paper-2);color:var(--ink-2);font:400 12px var(--sans);padding:7px 12px;cursor:pointer;transition:.2s}
+.detail-gallery-more:hover{border-color:var(--moss);color:var(--moss)}
+.photo-modal{position:fixed;inset:0;z-index:9400;background:rgba(24,30,24,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+.photo-modal-card{width:min(1080px,100%);max-height:88vh;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 28px 65px -22px rgba(0,0,0,.55);overflow:hidden}
+.photo-modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line)}
+.photo-modal-head h3{margin:0;font-family:var(--serif);font-size:21px;font-weight:600}
+.photo-modal-head span{font-size:12px;color:var(--ink-3);margin-left:8px}
+.photo-modal-close{border:0;background:transparent;font-size:25px;line-height:1;color:var(--ink-3);cursor:pointer;padding:0 2px}
+.photo-modal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;padding:20px 24px 24px}
+.photo-modal-grid button{border:1px solid var(--line);border-radius:6px;padding:0;overflow:hidden;background:var(--paper-3);cursor:pointer;transition:.2s}
+.photo-modal-grid button:hover{border-color:var(--moss);transform:translateY(-1px)}
+.photo-modal-grid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+@media(max-width:720px){.photo-modal{padding:10px}.photo-modal-grid{grid-template-columns:repeat(2,1fr);padding:14px}.photo-modal-head{padding:15px 16px}.photo-modal-grid img{aspect-ratio:1}}
 .detail-caption{margin:12px 0 0;font-size:11.5px;letter-spacing:.08em;color:var(--ink-3)}
 .traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
 .traits span{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:11.5px;color:var(--ink-2);background:var(--paper-2)}
@@ -582,6 +600,24 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(33px,4.2vw,55px);lin
 .m-block{min-width:0}
 .m-block h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 2px;display:flex;align-items:center;gap:10px}
 .m-hint{margin:6px 0 12px;font-size:12.5px;color:var(--ink-3);line-height:1.8}
+.inbox-list{margin-top:16px;border-top:1px solid var(--line-2)}
+.inbox-item{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line-2)}
+.inbox-item.unread{background:rgba(47,79,58,.045);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:5px}
+.inbox-dot{width:7px;height:7px;border-radius:50%;background:var(--persim);flex:none;margin-top:5px}
+.inbox-item:not(.unread) .inbox-dot{background:transparent;border:1px solid var(--line)}
+.inbox-main{min-width:0;flex:1}
+.inbox-subject{font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.45;color:var(--ink)}
+.inbox-body{margin:4px 0 0;font-size:13px;line-height:1.85;color:var(--ink-2);white-space:pre-wrap}
+.inbox-meta{margin:6px 0 0;font-size:11px;color:var(--ink-3)}
+.inbox-actions{display:flex;align-items:flex-start;gap:6px;flex:none}
+.inbox-actions .mini-btn{padding:4px 10px;font-size:11px}
+.inbox-form{display:grid;gap:10px;margin-top:14px;max-width:760px}
+.inbox-form label{display:grid;gap:5px;font-size:12px;color:var(--ink-3)}
+.inbox-form input,.inbox-form select,.inbox-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:9px 11px;font:400 13.5px var(--sans);color:var(--ink);outline:none}
+.inbox-form textarea{min-height:110px;resize:vertical}
+.inbox-form input:focus,.inbox-form select:focus,.inbox-form textarea:focus{border-color:var(--moss)}
+.inbox-form .btn{justify-self:start}
+.inbox-empty{margin-top:14px}
 .m-empty{margin:14px 0 0;font-size:13px;color:var(--ink-3);line-height:1.85}
 .count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--paper-3);font:500 11px/1 var(--sans);color:var(--ink-2)}
 .m-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2);text-decoration:none;min-width:0}
@@ -623,6 +659,8 @@ a.m-item:hover .m-body b{color:var(--persim)}
 .c-avatar.sm{width:26px;height:26px;font-size:12px}
 .c-head b{font-size:13.5px;font-weight:500;color:var(--ink)}
 .c-head time{font-size:11.5px;color:var(--ink-3);margin-left:auto;font-family:var(--serif)}
+.c-del{margin-left:8px;border:0;background:transparent;color:var(--ink-3);font:400 11.5px var(--sans);padding:3px 5px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.c-del:hover{color:var(--persim);background:rgba(207,91,55,.07)}
 .comment p{margin:8px 0 0;font-size:14px;line-height:1.95;color:var(--ink-2);white-space:pre-wrap}
 .c-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .c-photos img{width:104px;height:104px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--paper-3)}
@@ -638,6 +676,19 @@ a.m-item:hover .m-body b{color:var(--persim)}
 .upload-sm{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);border:1px dashed #CBBEA4;border-radius:999px;padding:6px 12px;cursor:pointer;background:var(--paper);transition:.2s}
 .upload-sm:hover{border-color:var(--moss);color:var(--ink)}
 .upload-sm input{display:none}
+.photo-apply{margin-top:34px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2);padding:22px 24px}
+.photo-apply h3{margin:0;font-family:var(--serif);font-size:19px}
+.photo-apply .pa-lead{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-3);max-width:58em}
+.photo-apply-form{margin-top:16px}
+.photo-apply-form textarea{width:100%;box-sizing:border-box;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:9px 12px;font:400 13.5px/1.8 var(--sans);color:var(--ink);outline:none;resize:vertical;min-height:58px}
+.photo-apply-form textarea:focus{border-color:var(--moss)}
+.pa-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pa-actions .btn{margin-left:auto}
+.pr-thumbs{display:flex;gap:4px;flex-wrap:wrap}
+.pr-thumbs img{width:42px;height:42px;border-radius:4px;object-fit:cover;border:1px solid var(--line)}
+.pr-status{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:2px 7px;white-space:nowrap;color:var(--ink-3)}
+.pr-status.ok{color:#1E5D57;border-color:rgba(30,93,87,.35)}
+.pr-status.no{color:var(--persim);border-color:rgba(207,91,55,.35)}
 
 /* ================= 提交新发现 ================= */
 .submit-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:42px;align-items:start}
@@ -684,6 +735,11 @@ a.m-item:hover .m-body b{color:var(--persim)}
 .mini-btn.danger:hover{border-color:var(--persim);color:var(--persim)}
 .m-thumb.sm{width:42px;height:42px;flex:none}
 .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.about-setting{margin-top:14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:14px 16px}
+.about-setting label{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.6;color:var(--ink-2);cursor:pointer}
+.about-setting input{margin:3px 0 0;accent-color:var(--moss)}
+.about-setting .as-state{display:block;margin-top:6px;font-size:11.5px;color:var(--ink-3)}
+.about-setting .as-state.hidden{color:var(--persim)}
 .role-select{font:400 12.5px var(--sans);border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--paper);color:var(--ink);outline:none}
 .role-select:focus{border-color:var(--moss)}
 .admin-modal{position:fixed;inset:0;z-index:9000;background:rgba(24,30,24,.5);display:flex;align-items:center;justify-content:center;padding:24px}
@@ -694,6 +750,12 @@ a.m-item:hover .m-body b{color:var(--persim)}
 .modal-body{padding:22px 24px;overflow:auto}
 .modal-photo{display:flex;align-items:center;gap:16px;margin-bottom:20px}
 .modal-photo img{width:96px;height:120px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--paper-3)}
+.modal-photos{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.modal-photo-item{position:relative;width:86px;height:106px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper-3)}
+.modal-photo-item img{width:100%;height:100%;object-fit:cover}
+.modal-photo-item .thumb-x{top:3px;right:3px;width:20px;height:20px;line-height:18px}
+.modal-photo-item .cover-tag{position:absolute;left:3px;bottom:3px;background:rgba(47,79,58,.82);color:#FFFDF8;font:400 10px/1.4 var(--sans);padding:2px 5px;border-radius:3px;letter-spacing:.05em}
+.modal-photo-hint{margin:0 0 16px;font-size:11.5px;color:var(--ink-3)}
 .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
 .mf{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ink-3)}
 .mf input,.mf select,.mf textarea{font:400 14px var(--sans);padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#FFFDF8;color:var(--ink);outline:none}
@@ -709,6 +771,8 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
 .edit-bar .eb-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .edit-bar button{font:500 12.5px var(--sans);border:0;border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
 .edit-bar .eb-save{background:var(--persim);color:#fff}
+.edit-bar .eb-preview{background:#F2EBD9;color:var(--moss)}
+.edit-bar .eb-resume{background:#F2EBD9;color:var(--moss)}
 .edit-bar .eb-reset{background:transparent;color:#E8DFC8;border:1px solid rgba(255,255,255,.28)}
 .edit-bar .eb-exit{background:transparent;color:#C9D2C2}
 
@@ -750,7 +814,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       <a href="#/" data-nav="home">首页</a>
       <a href="#/animals" data-nav="animals">花名册</a>
       <a href="#/guide" data-nav="guide">救助指南</a>
-      <a href="#/about" data-nav="about">关于我们</a>
+      <a href="#/about" data-nav="about" data-about-link>关于我们</a>
       <a href="#/account" data-nav="account">会员中心</a>
     </nav>
     <a class="btn btn-primary btn-sm nav-cta" href="#/account" id="navAccount">登录 / 注册</a>
@@ -782,10 +846,10 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         </div>
       </div>
       <div class="hero-art">
-        <div class="hero-stamp">EST. 2025<br>松山湖</div>
+        <div class="hero-stamp" id="heroStamp">EST. 2025<br>松山湖</div>
         <figure class="hero-frame">
-          <img src="assets/hero-lake-dusk.jpg" alt="黄昏的校园湖畔插画，一只橘猫坐在矮墙上">
-          <figcaption>站内插画 · 2026 秋</figcaption>
+          <img id="heroImg" src="assets/hero-lake-dusk.jpg" alt="黄昏的校园湖畔插画，一只橘猫坐在矮墙上">
+          <figcaption id="heroCaption">站内插画 · 2026 秋</figcaption>
         </figure>
         <div class="hero-note" id="heroNote">
           <span>今日在场</span>
@@ -1290,7 +1354,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       <a href="#/account">会员中心</a>
       <a href="#/submit">提交新发现</a>
       <a href="#/guide">救助指南</a>
-      <a href="#/about">关于我们</a>
+      <a href="#/about" data-about-link>关于我们</a>
     </div>
     <div class="foot-col">
       <h4>找到我们</h4>
@@ -1323,6 +1387,8 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   const NO_IMG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#EFE7D6"/><text x="200" y="256" font-size="17" fill="#8A8578" text-anchor="middle" font-family="serif">待补照片</text></svg>');
   const MAX_SUBMIT_PHOTOS = 3;
   const MAX_COMMENT_PHOTOS = 2;
+  const MAX_PHOTO_REQUEST = 4;
+  const VISIBLE_DETAIL_PHOTOS = 10;
 
   const $  = function(s,r){ return (r||document).querySelector(s); };
   const $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
@@ -1375,6 +1441,11 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   function dateOnly(ts){
     const d = new Date(ts);
     return d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0');
+  }
+  function dateTimeLabel(ts){
+    if(!ts) return '';
+    const d = new Date(ts);
+    return dateOnly(ts) + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
   }
   function shortLine(s){
     const first = String(s).split(/[。！？\n]/)[0] || String(s);
@@ -1507,11 +1578,11 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     return d;
   }
 
-  let DB = { users:[], animals:[], comments:{}, content:{}, images:{}, edits:{}, deleted:[], ownAnimals:[], meta:{} };
+  let DB = { users:[], animals:[], comments:{}, content:{}, images:{}, edits:{}, deleted:[], ownAnimals:[], messages:[], meta:{} };
   let SYNC_BASE = null;
 
   function sbSnapshot(){
-    const m = { animals:{}, comments:{}, own:{}, edits:{}, deleted:{}, content:{}, images:{} };
+    const m = { animals:{}, comments:{}, own:{}, edits:{}, deleted:{}, content:{}, images:{}, settings:{} };
     DB.animals.forEach(function(a){ m.animals[a.id] = JSON.stringify(a); });
     Object.keys(DB.comments).forEach(function(k){
       (DB.comments[k] || []).forEach(function(c){ m.comments[c.id] = JSON.stringify({ animal_id:k, data:c }); });
@@ -1521,6 +1592,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     (DB.deleted || []).forEach(function(id){ m.deleted[id] = '1'; });
     Object.keys(DB.content || {}).forEach(function(k){ m.content[k] = JSON.stringify(DB.content[k]); });
     Object.keys(DB.images || {}).forEach(function(k){ m.images[k] = JSON.stringify(DB.images[k]); });
+    if(DB.meta && typeof DB.meta.aboutHidden !== 'undefined') m.settings.aboutHidden = DB.meta.aboutHidden ? '1' : '0';
     return m;
   }
 
@@ -1528,6 +1600,15 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     return (rows || []).map(function(p){
       return { id:p.id, name:p.name, email:p.email, role:p.role, joinedAt: p.joined_at ? new Date(p.joined_at).getTime() : Date.now() };
     });
+  }
+  function sbMessageFrom(r){
+    return {
+      id:r.id, userId:r.user_id, audience:r.audience || 'user', kind:r.kind || 'admin',
+      subject:r.subject || '', body:r.body || '',
+      createdAt:r.created_at ? new Date(r.created_at).getTime() : Date.now(),
+      readAt:r.read_at ? new Date(r.read_at).getTime() : 0,
+      createdBy:r.created_by || null
+    };
   }
 
   async function sbReloadUsers(){
@@ -1546,10 +1627,11 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       read('/rest/v1/deleted?select=*'),
       read('/rest/v1/content?select=*'),
       read('/rest/v1/images?select=*'),
-      read('/rest/v1/settings?select=*')
+      read('/rest/v1/settings?select=*'),
+      read('/rest/v1/messages?select=*&order=created_at.desc')
     ]);
     const animals = res[0] || [], comments = res[1] || [], own = res[2] || [], edits = res[3] || [];
-    const deleted = res[4] || [], content = res[5] || [], images = res[6] || [], settings = res[7] || [];
+    const deleted = res[4] || [], content = res[5] || [], images = res[6] || [], settings = res[7] || [], messages = res[8] || [];
 
     DB.animals = animals.map(function(r){ return r.data; });
     DB.comments = {};
@@ -1564,8 +1646,12 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     content.forEach(function(r){ DB.content[r.key] = r.html; });
     DB.images = {};
     images.forEach(function(r){ DB.images[r.key] = r.data; });
+    DB.messages = messages.map(sbMessageFrom);
     DB.meta = {};
-    settings.forEach(function(r){ if(r.key === 'ownerId') DB.meta.ownerId = r.value; });
+    settings.forEach(function(r){
+      if(r.key === 'ownerId') DB.meta.ownerId = r.value;
+      if(r.key === 'aboutHidden') DB.meta.aboutHidden = String(r.value) === '1' || String(r.value) === 'true';
+    });
 
     let profiles = [];
     if(sbSession){
@@ -1604,7 +1690,8 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       sbPush('edits', 'animal_id', cur.edits, base.edits, function(id, d){ return { animal_id:id, data:d }; }),
       sbPush('deleted', 'id', cur.deleted, base.deleted, function(id){ return { id:id }; }),
       sbPush('content', 'key', cur.content, base.content, function(k, v){ return { key:k, html:v }; }),
-      sbPush('images', 'key', cur.images, base.images, function(k, v){ return { key:k, data:v }; })
+      sbPush('images', 'key', cur.images, base.images, function(k, v){ return { key:k, data:v }; }),
+      sbPush('settings', 'key', cur.settings, base.settings, function(k, v){ return { key:k, value:v }; })
     ]);
     SYNC_BASE = cur;
   }
@@ -1642,6 +1729,13 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(!u) return '';
     return u.role === 'owner' ? '主管理员' : (u.role === 'admin' ? '次级管理员' : '会员');
   }
+  function aboutHidden(){ return !!(DB.meta && DB.meta.aboutHidden); }
+  function canSeeAbout(u){ return !aboutHidden() || isAdminUser(u); }
+  function syncAboutVisibility(){
+    const show = canSeeAbout(currentUser());
+    $$('[data-about-link]').forEach(function(a){ a.style.display = show ? '' : 'none'; });
+    if(!show && location.hash.indexOf('#/about') === 0) location.replace('#/');
+  }
 
   /* ================= 档案合成 ================= */
   function withEdits(a){
@@ -1650,15 +1744,39 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     return Object.assign({}, a, e);
   }
   function subToAnimal(s){
+    const imgs = (s.imgs && s.imgs.length) ? s.imgs.slice() : [];
     return {
       id:s.id, name:s.name, species:s.species, sex:s.sex, age:s.age, neuter:s.neuter,
       status:'新发现', place:s.place, since:dateOnly(s.createdAt).slice(0,7),
-      img:s.imgs && s.imgs[0] ? s.imgs[0] : '', line:shortLine(s.note),
+      img:imgs[0] || '', imgs:imgs,
+      line:shortLine(s.note),
       traits:['新发现','会员提交'],
       story:[s.note],
       logs:[{d:dateOnly(s.createdAt), t:'会员「' + s.byName + '」提交，值班同学核实后收录。' + (s.seenAt ? ' 首次见到：' + s.seenAt + '。' : '')}],
       no:s.no || '新', community:true
     };
+  }
+  function approvedRequestPhotos(id){
+    return (DB.comments[id] || [])
+      .filter(function(c){ return c.type === 'photo_request' && c.status === 'approved'; })
+      .reduce(function(all, c){ return all.concat(c.photos || []); }, []);
+  }
+  function animalImgs(a){
+    if(!a) return [];
+    const own = (Array.isArray(a.imgs) ? a.imgs : []).filter(Boolean);
+    return (own.length ? own : (a.img ? [a.img] : [])).concat(approvedRequestPhotos(a.id)).filter(Boolean);
+  }
+  function imgSrcOf(v){
+    v = v || '';
+    if(!v) return NO_IMG;
+    if(v.indexOf('data:') === 0 || v.indexOf('http') === 0 || v.indexOf('assets/') === 0) return v;
+    return 'assets/' + v;
+  }
+  function imgSrc(a){ return imgSrcOf(animalImgs(a)[0]); }
+  function formPhotos(a){
+    if(!a) return [];
+    const own = (Array.isArray(a.imgs) ? a.imgs : []).filter(Boolean);
+    return own.length ? own.slice() : (a.img ? [a.img] : []);
   }
   function approvedSubs(){
     return DB.animals.filter(function(s){ return s.status === '已收录' && !s.hidden; }).map(subToAnimal);
@@ -1672,18 +1790,49 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       return a;
     });
   }
-  function imgSrc(a){
-    const v = a.img || '';
-    if(!v) return NO_IMG;
-    return v.indexOf('data:') === 0 ? v : 'assets/' + v;
+  function seedCommentList(id){
+    const tombs = DB.deleted || [];
+    return (SEED_COMMENTS[id] || [])
+      .filter(function(c){ return tombs.indexOf('comment:' + c.id) === -1; })
+      .map(function(c){ return Object.assign({}, c, {seed:true}); });
+  }
+  function regularComments(id){
+    return (DB.comments[id] || []).filter(function(c){ return c.type !== 'photo_request'; });
+  }
+  function commentTimestamp(c){
+    if(c && c.createdAt) return Number(c.createdAt) || 0;
+    const m = String((c && c.at) || '').match(/(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);
+    if(!m) return 0;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+  }
+  function latestSeenAt(id){
+    let latest = 0;
+    regularComments(id).forEach(function(c){ latest = Math.max(latest, commentTimestamp(c)); });
+    return latest;
+  }
+  function latestSeenLabel(id){
+    const ts = latestSeenAt(id);
+    return ts ? dateTimeLabel(ts) : '暂无会员目击记录';
   }
   function commentList(id){
-    const own = (DB.comments[id] || []).slice();
-    const seed = (SEED_COMMENTS[id] || []).map(function(c){ return Object.assign({}, c); });
-    return own.concat(seed).sort(function(a,b){ return String(b.at).localeCompare(String(a.at)); });
+    const own = regularComments(id).slice();
+    return own.concat(seedCommentList(id)).sort(function(a,b){ return String(b.at).localeCompare(String(a.at)); });
   }
   function commentCount(id){
-    return (DB.comments[id] || []).length + (SEED_COMMENTS[id] || []).length;
+    return regularComments(id).length + seedCommentList(id).length;
+  }
+  function photoRequests(){
+    const out = [];
+    Object.keys(DB.comments || {}).forEach(function(id){
+      (DB.comments[id] || []).forEach(function(c){
+        if(c.type === 'photo_request') out.push(Object.assign({}, c, { animalId:id }));
+      });
+    });
+    return out.sort(function(a,b){ return String(b.at).localeCompare(String(a.at)); });
+  }
+  function animalName(id){
+    const a = allAnimals().filter(function(x){ return x.id === id; })[0];
+    return a ? a.name : id;
   }
 
   /* ================= 统计 ================= */
@@ -1736,13 +1885,64 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(featTitle) featTitle.textContent = !featList.length ? '这里还没有常客' : (featList.length === 1 ? '先认识这一只' : '常常碰见的几张脸');
     const featMore = $('#featMore');
     if(featMore) featMore.style.display = featList.length > 1 ? '' : 'none';
-    const heroNote = $('#heroNote'), heroA = featList[0] || allAnimals()[0];
-    if(heroNote){
-      heroNote.hidden = !heroA;
-      if(heroA){
-        const hb = heroNote.querySelector('b'), he = heroNote.querySelector('em');
-        if(hb) hb.textContent = heroA.name;
-        if(he) he.textContent = (heroA.place || '校园里') + (heroA.traits && heroA.traits[0] ? ' · ' + heroA.traits[0] : '');
+  }
+  function heroPhotoPool(){
+    const pool = [];
+    allAnimals().forEach(function(a){
+      animalImgs(a).forEach(function(src){
+        if(!src || String(src).indexOf('data:image/svg+xml') === 0) return;
+        pool.push({ src:imgSrcOf(src), animal:a });
+      });
+    });
+    return pool;
+  }
+  function cnMonthNum(s){
+    const map = {'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10,'十一':11,'十二':12};
+    return map[s] || 0;
+  }
+  function sinceMonthYear(a){
+    const raw = String((a && a.since) || '').trim();
+    const y = raw.match(/(\d{4})/);
+    if(!y) return raw;
+    let month = 0;
+    const num = raw.match(/(?:^|[.\-\/年])\s*(\d{1,2})\s*(?:月|$)/);
+    if(num) month = Number(num[1]);
+    if(!month){
+      const cn = raw.match(/([一二三四五六七八九十]+)\s*月/);
+      if(cn) month = cnMonthNum(cn[1]);
+    }
+    return month ? y[1] + '.' + (month < 10 ? '0' + month : String(month)) : y[1];
+  }
+  function renderHeroArt(){
+    const img = $('#heroImg'), cap = $('#heroCaption'), note = $('#heroNote'), stamp = $('#heroStamp');
+    if(!img) return;
+    const pool = heroPhotoPool();
+    if(!pool.length){
+      img.src = 'assets/hero-lake-dusk.jpg';
+      img.alt = '黄昏的校园湖畔插画，一只橘猫坐在矮墙上';
+      if(cap) cap.textContent = '站内插画 · 2026 秋';
+      if(note) note.hidden = true;
+      if(stamp) stamp.innerHTML = 'EST. 2025<br>松山湖';
+      return;
+    }
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    img.src = pick.src;
+    img.alt = '档案照片：' + pick.animal.name + (pick.animal.place ? '，' + pick.animal.place : '');
+    if(cap) cap.textContent = '档案照片 · ' + pick.animal.name;
+    if(stamp){
+      const since = sinceMonthYear(pick.animal);
+      stamp.innerHTML = since ? since + '<br>首次出现' : '首次出现<br>—';
+    }
+    if(note){
+      note.hidden = false;
+      const hs = note.querySelector('span'), hb = note.querySelector('b'), he = note.querySelector('em');
+      if(hs) hs.textContent = '今日在场';
+      if(hb) hb.textContent = pick.animal.name;
+      if(he){
+        const bits = [pick.animal.place || '校园里'];
+        if(pick.animal.line) bits.push(pick.animal.line);
+        else if(pick.animal.traits && pick.animal.traits[0]) bits.push(pick.animal.traits[0]);
+        he.textContent = bits.join(' · ');
       }
     }
   }
@@ -1829,10 +2029,13 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   /* ================= 导航账号区 ================= */
   function updateNavAccount(){
     const btn = $('#navAccount');
-    if(!btn) return;
-    const u = currentUser();
-    btn.textContent = u ? (u.name + ' · 会员中心') : '登录 / 注册';
-    btn.href = '#/account';
+    if(btn){
+      const u = currentUser();
+      const unread = u ? unreadMessages(u) : 0;
+      btn.textContent = u ? (u.name + ' · 会员中心' + (unread ? ' (' + unread + ')' : '')) : '登录 / 注册';
+      btn.href = '#/account';
+    }
+    syncAboutVisibility();
   }
 
   /* ================= 提示条 ================= */
@@ -1865,13 +2068,17 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   }
 
   /* ================= 留言区 ================= */
-  function commentHTML(c){
+  function commentHTML(c, animalId, canDelete){
     const name = c.userName || '会员';
+    const del = canDelete
+      ? '<button class="c-del" type="button" data-comment-del="' + esc(c.id) + '" data-comment-animal="' + esc(animalId) + '" data-comment-seed="' + (c.seed ? '1' : '0') + '" aria-label="删除' + esc(name) + '的这条留言">删除</button>'
+      : '';
     return '<div class="comment">' +
       '<div class="c-head">' +
         '<span class="c-avatar">' + esc(name.slice(0,1)) + '</span>' +
         '<b>' + esc(name) + '</b>' +
         '<time>' + esc(c.at || '') + '</time>' +
+        del +
       '</div>' +
       (c.text ? '<p>' + esc(c.text) + '</p>' : '') +
       (c.photos && c.photos.length
@@ -1904,11 +2111,30 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         '<p class="cb-hint">' + (u ? '以「' + esc(u.name) + '」的身份发布' : '登录后可以留言、补充照片') + '</p>' +
       '</div>' +
       (cm.length
-        ? '<div class="comments">' + cm.map(commentHTML).join('') + '</div>'
+        ? '<div class="comments">' + cm.map(function(c){ return commentHTML(c, a.id, isAdminUser(u)); }).join('') + '</div>'
         : '<p class="c-empty">还没有人留言。你可能是第一个见到它的人。</p>') +
       (u
         ? commentFormHTML(a, u)
         : '<div class="c-login"><a class="btn btn-ghost btn-sm" href="#/account">登录后留言</a></div>') +
+    '</div>';
+  }
+
+  function photoApplyBlock(a, u){
+    const count = animalImgs(a).length;
+    return '<div class="photo-apply" id="photoApply">' +
+      '<h3>补充档案照片</h3>' +
+      '<p class="pa-lead">档案相册现在有 ' + count + ' 张照片。选好照片提交，管理员审核通过后会加到上方相册，不会混进留言。</p>' +
+      (u
+        ? '<form class="photo-apply-form" id="photoRequestForm" data-animal="' + esc(a.id) + '">' +
+            '<div class="pa-actions">' +
+              '<label class="upload-sm">＋ 选择照片<input type="file" id="photoRequestPhotos" accept="image/*" multiple></label>' +
+              '<span class="cf-hint">最多 4 张，自动压缩</span>' +
+              '<button class="btn btn-primary btn-sm" type="submit">提交审核</button>' +
+            '</div>' +
+            '<textarea name="note" rows="2" placeholder="可以写：什么时候、在哪拍的，想补哪一面。"></textarea>' +
+            '<div class="thumbs" id="photoRequestThumbs"></div>' +
+          '</form>'
+        : '<div class="c-login"><a class="btn btn-ghost btn-sm" href="#/account">登录后申请补充照片</a></div>') +
     '</div>';
   }
 
@@ -1932,6 +2158,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const ctaBtn = cta.comment
       ? '<button class="btn btn-primary btn-sm" type="button" data-scroll-comments>' + cta.b + ' <span class="arr">→</span></button>'
       : '<a class="btn btn-primary btn-sm" href="' + cta.h + '">' + cta.b + ' <span class="arr">→</span></a>';
+    const photos = animalImgs(a);
 
     const metaRows = [
       ['物种', SPECIES_CN[a.species]],
@@ -1939,7 +2166,8 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       ['年龄', a.age],
       ['绝育', a.neuter],
       ['常出没', a.place],
-      ['首次记录', a.since]
+      ['首次记录', a.since],
+      ['最近被看见', latestSeenLabel(a.id)]
     ].map(function(r){
       return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
     }).join('');
@@ -1950,15 +2178,24 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         }).join('') + '</div>'
       : '';
 
+    const visiblePhotos = photos.slice(0, VISIBLE_DETAIL_PHOTOS);
     box.innerHTML =
       '<div class="wrap">' +
         '<nav class="crumbs" aria-label="位置"><a href="#/animals">花名册</a><span>/</span><span>' + esc(a.name) + '</span></nav>' +
         '<div class="detail-grid">' +
           '<aside class="detail-aside">' +
             '<figure class="detail-photo">' +
-              '<img src="' + imgSrc(a) + '" alt="' + esc(a.name) + '，' + SPECIES_CN[a.species] + '">' +
+              '<img id="detailMainImg" src="' + imgSrcOf(photos[0]) + '" alt="' + esc(a.name) + '，' + SPECIES_CN[a.species] + '">' +
               '<span class="chip ' + STATUS_CLASS[a.status] + '"><i></i>' + a.status + '</span>' +
             '</figure>' +
+            (photos.length > 1
+              ? '<div class="detail-thumbs" aria-label="档案照片">' + visiblePhotos.map(function(p, i){
+                  return '<button class="detail-thumb' + (i === 0 ? ' is-on' : '') + '" type="button" data-detail-photo="' + i + '" data-detail-animal="' + esc(a.id) + '" title="查看第 ' + (i + 1) + ' 张照片"><img src="' + imgSrcOf(p) + '" alt="' + esc(a.name) + '的照片 ' + (i + 1) + '" loading="lazy"></button>';
+                }).join('') + '</div>'
+              : '') +
+            (photos.length > VISIBLE_DETAIL_PHOTOS
+              ? '<button class="detail-gallery-more" type="button" data-detail-all="' + esc(a.id) + '">查看全部图片 <span>' + photos.length + ' 张</span></button>'
+              : '') +
             '<p class="detail-caption">档案 No.' + esc(a.no) + ' · 首次记录 ' + esc(a.since) + '</p>' +
             '<div class="traits">' + a.traits.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
           '</aside>' +
@@ -1976,6 +2213,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
             '</div>' +
           '</article>' +
         '</div>' +
+        photoApplyBlock(a, currentUser()) +
         commentsBlock(a) +
         (list.length > 1
           ? '<div class="pn">' +
@@ -1986,11 +2224,34 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       '</div>';
   }
 
+  function closePhotoGallery(){
+    const m = $('#photoGalleryModal');
+    if(m) m.remove();
+  }
+  function openPhotoGallery(animalId){
+    const a = allAnimals().filter(function(x){ return x.id === animalId; })[0];
+    const photos = a ? animalImgs(a) : [];
+    if(!a || !photos.length) return;
+    closePhotoGallery();
+    const html = '<div class="photo-modal" id="photoGalleryModal" role="dialog" aria-modal="true" aria-label="' + esc(a.name) + '的全部照片">' +
+      '<div class="photo-modal-card">' +
+        '<div class="photo-modal-head"><h3>' + esc(a.name) + '的全部照片 <span>' + photos.length + ' 张</span></h3>' +
+          '<button class="photo-modal-close" type="button" data-photo-gallery-close aria-label="关闭">×</button></div>' +
+        '<div class="photo-modal-grid">' + photos.map(function(src, i){
+          return '<button type="button" data-gallery-photo="' + i + '" data-gallery-animal="' + esc(a.id) + '" title="查看第 ' + (i + 1) + ' 张照片"><img src="' + imgSrcOf(src) + '" alt="' + esc(a.name) + '的照片 ' + (i + 1) + '" loading="lazy"></button>';
+        }).join('') + '</div>' +
+      '</div>' +
+    '</div>';
+    document.body.insertAdjacentHTML('beforeend', html);
+  }
+
   /* ================= 照片暂存 ================= */
-  const pending = { comment:[], submit:[] };
+  const pending = { comment:[], submit:[], photoRequest:[] };
 
   function renderThumbs(kind){
-    const box = kind === 'comment' ? $('#commentThumbs') : $('#submitThumbs');
+    const box = kind === 'comment' ? $('#commentThumbs')
+      : kind === 'submit' ? $('#submitThumbs')
+      : $('#photoRequestThumbs');
     if(!box) return;
     box.innerHTML = pending[kind].map(function(src,i){
       return '<div class="thumb"><img src="' + src + '" alt="">' +
@@ -2055,6 +2316,20 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     '</a>';
   }
 
+  function photoRequestItemHTML(r){
+    const st = r.status === 'approved' ? '已通过' : (r.status === 'rejected' ? '已退回' : '待审核');
+    const cls = r.status === 'approved' ? 'ok' : (r.status === 'rejected' ? 'no' : '');
+    const imgs = (r.photos || []).slice(0, 3);
+    return '<div class="admin-row">' +
+      '<div class="pr-thumbs">' + imgs.map(function(src){ return '<img src="' + imgSrcOf(src) + '" alt="">'; }).join('') +
+        ((r.photos || []).length > 3 ? '<span class="pr-status">+' + (r.photos.length - 3) + '</span>' : '') + '</div>' +
+      '<div class="ar-body"><b>' + esc(animalName(r.animalId)) + '</b><p class="ar-meta">' + esc(r.at) + ' · ' + st +
+        (r.reviewNote ? ' · ' + esc(r.reviewNote) : '') + '</p></div>' +
+      '<div class="ar-acts"><a class="mini-btn" href="#/animal/' + encodeURIComponent(r.animalId) + '">看档案</a>' +
+        '<span class="pr-status ' + cls + '">' + st + '</span></div>' +
+    '</div>';
+  }
+
   function reviewHTML(){
     const pend = DB.animals.filter(function(s){ return s.status === '待核实'; });
     const cards = pend.length ? pend.map(function(s){
@@ -2074,12 +2349,32 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         '</div>' +
       '</div>';
     }).join('') : '<p class="m-empty">目前没有待审核的提交。</p>';
+    const photoPend = photoRequests().filter(function(c){ return c.status === 'pending'; });
+    const photoCards = photoPend.length ? photoPend.map(function(c){
+      return '<div class="review-card">' +
+        '<div class="review-photos">' + (c.photos || []).map(function(src){ return '<img src="' + imgSrcOf(src) + '" alt="">'; }).join('') + '</div>' +
+        '<div class="review-body">' +
+          '<b>' + esc(animalName(c.animalId)) + ' · 补充照片</b>' +
+          '<span class="sub">由「' + esc(c.userName || '会员') + '」于 ' + esc(c.at || '') + ' 提交</span>' +
+          (c.note ? '<p>' + esc(c.note) + '</p>' : '<p>没有写补充说明。</p>') +
+          '<div class="review-actions">' +
+            '<button class="btn btn-primary btn-sm" type="button" data-photo-review="' + esc(c.id) + '" data-photo-animal="' + esc(c.animalId) + '" data-photo-act="approve">通过，加入相册</button>' +
+            '<button class="btn btn-ghost btn-sm" type="button" data-photo-review="' + esc(c.id) + '" data-photo-animal="' + esc(c.animalId) + '" data-photo-act="reject">退回</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('') : '<p class="m-empty">目前没有待审核的照片申请。</p>';
 
     return '<div class="review">' +
       '<div class="m-block">' +
         '<h3>审核台 <span class="count-badge">' + pend.length + '</span></h3>' +
         '<p class="m-hint">会员提交的新发现先到这里。通过之后才出现在花名册；驳回时写一句原因，会员能在自己的会员中心看到。</p>' +
         cards +
+      '</div>' +
+      '<div class="m-block">' +
+        '<h3>照片申请 <span class="count-badge">' + photoPend.length + '</span></h3>' +
+        '<p class="m-hint">会员给已有档案补充的照片先放这里。通过后会进入该档案的相册，退回后只在会员中心留一条状态。</p>' +
+        photoCards +
       '</div>' +
     '</div>';
   }
@@ -2088,7 +2383,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     return allAnimals().map(function(a){
       return '<div class="admin-row">' +
         '<img class="m-thumb sm" src="' + imgSrc(a) + '" alt="">' +
-        '<div class="ar-body"><b>' + esc(a.name) + '</b><p class="ar-meta">' + esc(a.status) + ' · ' + esc(a.place || '未填出没点') + '</p></div>' +
+        '<div class="ar-body"><b>' + esc(a.name) + '</b><p class="ar-meta">' + esc(a.status) + ' · ' + esc(a.place || '未填出没点') + ' · 最近被看见 ' + esc(latestSeenLabel(a.id)) + (a.updatedAt ? ' · 最近编辑 ' + esc(dateTimeLabel(a.updatedAt)) : '') + '</p></div>' +
         '<div class="ar-acts">' +
           '<button class="mini-btn" type="button" data-animal-edit="' + esc(a.id) + '">编辑</button>' +
           '<button class="mini-btn danger" type="button" data-animal-del="' + esc(a.id) + '">删除</button>' +
@@ -2113,6 +2408,123 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     }).join('') || '<p class="m-empty">还没有其他会员注册。</p>';
   }
 
+  function messagesFor(u){
+    if(!u) return [];
+    return (DB.messages || []).filter(function(m){
+      return m.userId === u.id || (m.audience === 'all' && (!m.userId || m.userId === u.id));
+    }).sort(function(a,b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+  }
+  function unreadMessages(u){
+    return messagesFor(u).filter(function(m){ return !m.readAt; }).length;
+  }
+  function messageKindLabel(kind){
+    return kind === 'review' ? '审核结果' : (kind === 'system' ? '系统提醒' : '管理员消息');
+  }
+  function inboxItemHTML(m){
+    const unread = !m.readAt;
+    return '<div class="inbox-item' + (unread ? ' unread' : '') + '">' +
+      '<span class="inbox-dot" aria-hidden="true"></span>' +
+      '<div class="inbox-main">' +
+        '<div class="inbox-subject">' + esc(m.subject || '没有标题') + '</div>' +
+        '<p class="inbox-body">' + esc(m.body || '') + '</p>' +
+        '<p class="inbox-meta">' + esc(messageKindLabel(m.kind)) + ' · ' + esc(dateTimeLabel(m.createdAt)) + '</p>' +
+      '</div>' +
+      (unread ? '<div class="inbox-actions"><button class="mini-btn" type="button" data-msg-read="' + esc(m.id) + '">标记已读</button></div>' : '') +
+    '</div>';
+  }
+  function inboxHTML(u){
+    const all = messagesFor(u);
+    const unread = all.filter(function(m){ return !m.readAt; }).length;
+    return '<div class="m-block">' +
+      '<h3>收件箱 <span class="count-badge">' + unread + '</span></h3>' +
+      '<p class="m-hint">管理员通知、审核结果和提交回执都在这里。未读消息会显示红点。</p>' +
+      (all.length ? '<div class="inbox-list">' + all.map(inboxItemHTML).join('') + '</div>' : '<p class="m-empty inbox-empty">收件箱里还没有消息。</p>') +
+    '</div>';
+  }
+  function inboxComposeHTML(u){
+    if(!isAdminUser(u)) return '';
+    const options = '<option value="all">全体会员（' + DB.users.length + ' 人）</option>' +
+      DB.users.filter(function(x){ return x.id !== u.id; }).map(function(x){
+        return '<option value="' + esc(x.id) + '">' + esc(x.name) + (x.email ? ' · ' + esc(x.email) : '') + '</option>';
+      }).join('');
+    return '<div class="m-block">' +
+      '<h3>发消息</h3>' +
+      '<p class="m-hint">给任意会员或全体会员发一条站内消息。审核结果也会自动进入对方的收件箱。</p>' +
+      '<form class="inbox-form" id="messageForm">' +
+        '<label>收件人<select name="to">' + options + '</select></label>' +
+        '<label>标题<input name="subject" maxlength="60" placeholder="如：本周六值班安排"></label>' +
+        '<label>正文<textarea name="body" maxlength="2000" placeholder="写清楚时间、地点和要做的事"></textarea></label>' +
+        '<button class="btn btn-primary btn-sm" type="submit">发送到收件箱</button>' +
+      '</form>' +
+    '</div>';
+  }
+  async function notifyInbox(userId, subject, body, kind){
+    if(!userId || !sbSession) return false;
+    const row = {
+      user_id:userId, audience:'user', kind:kind || 'system',
+      subject:subject, body:body, created_by:(currentUser() || {}).id || null
+    };
+    try{
+      const data = await sbReq('/rest/v1/messages', {
+        method:'POST', body:[row],
+        headers:{ Prefer:'return=representation' }
+      });
+      const rows = Array.isArray(data) ? data : [];
+      rows.forEach(function(r){
+        const m = sbMessageFrom(r);
+        if(!DB.messages.some(function(x){ return x.id === m.id; })) DB.messages.push(m);
+      });
+      if(!rows.length) DB.messages.push(sbMessageFrom(Object.assign({ id:uid('msg'), created_at:new Date().toISOString() }, row)));
+      return true;
+    }catch(err){
+      console.warn('收件箱写入失败', err);
+      return false;
+    }
+  }
+  async function markMessageRead(id){
+    const m = (DB.messages || []).filter(function(x){ return x.id === id; })[0];
+    if(!m || m.readAt) return;
+    try{
+      await sbReq('/rest/v1/messages?id=eq.' + encodeURIComponent(id), {
+        method:'PATCH', body:{ read_at:new Date().toISOString() },
+        headers:{ Prefer:'return=minimal' }
+      });
+    }catch(err){ toast('标记已读失败：' + (err.message || '网络异常')); return; }
+    m.readAt = Date.now();
+    updateNavAccount();
+    renderAccount();
+  }
+  async function handleMessageSend(f){
+    const u = currentUser();
+    if(!isAdminUser(u)){ toast('只有管理员能发消息'); return; }
+    const to = f.elements.to.value;
+    const subject = String(f.elements.subject.value || '').trim();
+    const body = String(f.elements.body.value || '').trim();
+    if(!subject || !body){ toast('标题和正文都要写'); return; }
+    const recips = to === 'all'
+      ? (DB.users || []).slice()
+      : (DB.users || []).filter(function(x){ return x.id === to; });
+    if(!recips.length){ toast('没有找到收件人'); return; }
+    const rows = recips.map(function(x){
+      return { user_id:x.id, audience:to === 'all' ? 'all' : 'user', kind:'admin', subject:subject, body:body, created_by:u.id };
+    });
+    try{
+      const data = await sbReq('/rest/v1/messages', {
+        method:'POST', body:rows,
+        headers:{ Prefer:'return=representation' }
+      });
+      const created = Array.isArray(data) ? data : [];
+      created.forEach(function(r){ DB.messages.push(sbMessageFrom(r)); });
+    }catch(err){
+      toast('发送失败：' + (err.message || '网络异常'));
+      return;
+    }
+    f.reset();
+    renderAccount();
+    updateNavAccount();
+    toast('已发送给 ' + recips.length + ' 位会员');
+  }
+
   function adminToolsHTML(u){
     return '<div class="admin-panel">' +
       '<div class="m-block" style="margin-top:0">' +
@@ -2127,12 +2539,23 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       '<div class="m-block">' +
         '<h3>页面文字与图片</h3>' +
         '<p class="m-hint">进入编辑模式后，直接点页面上的标题、段落、条目改，点图片换图。保存后立刻生效。</p>' +
+        '<p class="m-hint">最近一次编辑：' + esc(lastEditText()) + '</p>' +
         '<div class="admin-actions">' +
           '<button class="btn btn-primary btn-sm" id="startEditBtn" type="button">进入全站编辑</button>' +
           '<button class="btn btn-ghost btn-sm" id="clearTextBtn" type="button">清除文字改动</button>' +
           '<button class="btn btn-ghost btn-sm" id="clearImgBtn" type="button">恢复默认图片</button>' +
         '</div>' +
       '</div>' +
+      (isOwner(u)
+        ? '<div class="m-block">' +
+            '<h3>站点设置</h3>' +
+            '<p class="m-hint">「关于我们」默认对所有访客开放。勾选后，普通会员和未登录访客看不到导航入口，也打不开这个页面；管理员和次级管理员仍然可以查看、编辑里面的内容。</p>' +
+            '<div class="about-setting">' +
+              '<label><input type="checkbox" id="aboutHiddenToggle"' + (aboutHidden() ? ' checked' : '') + '> <span>对普通会员隐藏「关于我们」</span></label>' +
+              '<span class="as-state' + (aboutHidden() ? ' hidden' : '') + '">当前：' + (aboutHidden() ? '仅管理员可见' : '所有访客可见') + '</span>' +
+            '</div>' +
+          '</div>'
+        : '') +
       (isOwner(u)
         ? '<div class="m-block">' +
             '<h3>角色管理</h3>' +
@@ -2148,16 +2571,20 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const myComments = [];
     Object.keys(DB.comments).forEach(function(k){
       (DB.comments[k] || []).forEach(function(c){
-        if(c.userId === u.id) myComments.push(Object.assign({}, c, {animalId:k}));
+        if(c.userId === u.id && c.type !== 'photo_request') myComments.push(Object.assign({}, c, {animalId:k}));
       });
     });
-    const photoCount = myComments.reduce(function(n,c){ return n + ((c.photos && c.photos.length) || 0); }, 0);
+    const myPhotoRequests = photoRequests().filter(function(c){ return c.userId === u.id; });
+    const photoCount = myComments.concat(myPhotoRequests).reduce(function(n,c){ return n + ((c.photos && c.photos.length) || 0); }, 0);
     const subList = mine.length
       ? mine.map(subItemHTML).join('')
       : '<p class="m-empty">还没有提交过。看到没建档的猫，可以提交一条。</p>';
     const cList = myComments.length
       ? myComments.map(commentItemHTML).join('')
       : '<p class="m-empty">还没有留言。去花名册随便点开一份档案，写一句近况。</p>';
+    const prList = myPhotoRequests.length
+      ? myPhotoRequests.map(photoRequestItemHTML).join('')
+      : '<p class="m-empty">还没有申请补充照片。打开一份档案，在相册上方可以提交。</p>';
     const review = isAdminUser(u) ? reviewHTML() : '';
 
     return '<div class="member-head">' +
@@ -2171,11 +2598,18 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         '<div><b>' + myComments.length + '</b><span>留言</span></div>' +
         '<div><b>' + photoCount + '</b><span>补充的照片</span></div>' +
       '</div>' +
+      inboxHTML(u) +
+      (isAdminUser(u) ? inboxComposeHTML(u) : '') +
       '<div class="member-cols">' +
         '<div class="m-block"><h3>我的提交 <span class="count-badge">' + mine.length + '</span></h3>' +
           '<p class="m-hint">通过后会标上「新发现」，出现在花名册里。</p>' + subList + '</div>' +
         '<div class="m-block"><h3>我的留言 <span class="count-badge">' + myComments.length + '</span></h3>' +
           '<p class="m-hint">点开可以回到那只猫的档案。</p>' + cList + '</div>' +
+      '</div>' +
+      '<div class="m-block">' +
+        '<h3>我的照片申请 <span class="count-badge">' + myPhotoRequests.length + '</span></h3>' +
+        '<p class="m-hint">你申请加到档案相册的照片；管理员通过后才会出现在档案里。</p>' +
+        prList +
       '</div>' +
       review +
       (isAdminUser(u) ? adminToolsHTML(u) : '') +
@@ -2198,7 +2632,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   /* ================= 站内内容编辑（管理员） ================= */
   const CE_TAGS = {H1:1,H2:1,H3:1,H4:1,P:1,LI:1,DT:1,DD:1,FIGCAPTION:1,BLOCKQUOTE:1,A:1};
   const CE_INLINE = {SPAN:1,BR:1,B:1,STRONG:1,EM:1,I:1,SMALL:1,CODE:1,A:1,TIME:1,U:1,MARK:1,SUP:1,SUB:1};
-  const CE_SKIP = '#featTitle,#featMore,#count,#emptyState,[data-stat],.card,.grid,.chips,.filter-row,.toast,.admin-modal,.edit-bar';
+  const CE_SKIP = '#featTitle,#featMore,#count,#emptyState,#heroImg,#heroCaption,#heroNote,[data-stat],.card,.grid,.chips,.filter-row,.toast,.admin-modal,.edit-bar';
   function ceOnlyInline(el){
     for(let i=0;i<el.children.length;i++){
       if(!CE_INLINE[el.children[i].tagName]) return false;
@@ -2255,22 +2689,60 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     return sanitizeInner(c.innerHTML);
   }
   let pendingImgs = {};
+  let editPreviewing = false;
+  const SITE_META_KEY = '__siteMeta';
+  function siteMeta(){
+    try{
+      const raw = DB.content[SITE_META_KEY];
+      return raw ? (JSON.parse(raw) || {}) : {};
+    }catch(e){ return {}; }
+  }
+  function lastEditText(){
+    const m = siteMeta();
+    return m.at ? (dateTimeLabel(m.at) + ' · ' + (m.by || '管理员')) : '还没有保存过编辑';
+  }
   function ceBar(){
     let bar = $('#editBar');
-    if(bar) return bar;
-    bar = document.createElement('div');
-    bar.id = 'editBar';
-    bar.className = 'edit-bar';
-    bar.innerHTML = '<span class="eb-text">编辑模式 · 点文字直接改，点图片可以换</span>' +
-      '<button type="button" class="eb-save">保存</button>' +
-      '<button type="button" class="eb-reset">还原本页</button>' +
-      '<button type="button" class="eb-exit">退出</button>';
-    document.body.appendChild(bar);
+    if(!bar){
+      bar = document.createElement('div');
+      bar.id = 'editBar';
+      bar.className = 'edit-bar';
+      document.body.appendChild(bar);
+    }
+    bar.innerHTML = '<span class="eb-text">' + (editPreviewing ? '预览模式 · 修改还没有保存' : '编辑模式 · 点文字直接改，点图片可以换') + '</span>' +
+      (editPreviewing
+        ? '<button type="button" class="eb-resume">返回编辑</button>' +
+          '<button type="button" class="eb-save">保存并退出</button>' +
+          '<button type="button" class="eb-exit">退出不保存</button>'
+        : '<button type="button" class="eb-preview">预览</button>' +
+          '<button type="button" class="eb-save">保存</button>' +
+          '<button type="button" class="eb-reset">还原本页</button>' +
+          '<button type="button" class="eb-exit">退出</button>');
     return bar;
+  }
+  function previewEditMode(){
+    if(!document.body.classList.contains('is-editing')) return;
+    editPreviewing = true;
+    $$('[data-ce]').forEach(function(el){ el.removeAttribute('contenteditable'); });
+    document.body.classList.remove('is-editing');
+    document.body.classList.add('is-previewing');
+    ceBar();
+    toast('预览模式。确认没问题就保存并退出，想改就点返回编辑');
+  }
+  function resumeEditMode(){
+    if(!document.body.classList.contains('is-previewing')) return;
+    editPreviewing = false;
+    document.body.classList.remove('is-previewing');
+    document.body.classList.add('is-editing');
+    $$('[data-ce]').forEach(function(el){ el.setAttribute('contenteditable', 'true'); });
+    ceBar();
+    toast('回到编辑模式，修改还在');
   }
   function enterEditMode(){
     const u = currentUser();
     if(!isAdminUser(u)){ toast('只有管理员能编辑'); return; }
+    editPreviewing = false;
+    document.body.classList.remove('is-previewing');
     ceAssign(); ceApply();
     $$('[data-ce]').forEach(function(el){
       el.__snap = ceClean(el);
@@ -2283,7 +2755,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     toast('编辑模式已开。切到要改的页面，点文字就能写，点图片可以换');
   }
   async function exitEditMode(save){
-    if(!document.body.classList.contains('is-editing')) return;
+    if(!document.body.classList.contains('is-editing') && !document.body.classList.contains('is-previewing')) return;
     if(save){
       let n = 0;
       $$('[data-ce]').forEach(function(el){
@@ -2291,13 +2763,24 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         const html = ceClean(el);
         if(el.__snap !== undefined && html !== el.__snap){ DB.content[key] = html; n++; }
       });
+      const imgN = Object.keys(pendingImgs).length;
       Object.keys(pendingImgs).forEach(function(k){ DB.images[k] = pendingImgs[k]; });
       pendingImgs = {};
+      if(n || imgN){
+        DB.content[SITE_META_KEY] = JSON.stringify({
+          at: Date.now(),
+          by: (currentUser() || {}).name || '管理员',
+          text: n,
+          images: imgN
+        });
+      }
       if(!await saveDB()) return;
-      toast(n ? '已保存 ' + n + ' 处修改' : '没有新的文字改动');
+      toast(n || imgN ? '已保存 ' + n + ' 处文字、' + imgN + ' 张图片修改' : '没有新的修改');
     }
     $$('[data-ce]').forEach(function(el){ el.removeAttribute('contenteditable'); delete el.__snap; });
     document.body.classList.remove('is-editing');
+    document.body.classList.remove('is-previewing');
+    editPreviewing = false;
     const bar = $('#editBar');
     if(bar) bar.remove();
     if(!save) location.reload();
@@ -2336,22 +2819,35 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const m = $('#adminModal');
     if(m) m.remove();
   }
+  function animalPhotoGridHTML(photos){
+    return (photos || []).map(function(src, i){
+      return '<div class="modal-photo-item"><img src="' + esc(imgSrcOf(src)) + '" alt="">' +
+        (i === 0 ? '<span class="cover-tag">封面</span>' : '') +
+        '<button type="button" class="thumb-x" data-animal-photo-rm="' + i + '" aria-label="移除第 ' + (i + 1) + ' 张照片">×</button></div>';
+    }).join('') +
+    '<label class="upload-sm" for="animalPhoto">＋ 添加照片</label>';
+  }
+  function renderAnimalPhotoGrid(){
+    const f = $('#animalForm'), box = $('#animalPhotoGrid');
+    if(!f || !box) return;
+    box.innerHTML = animalPhotoGridHTML(f.__imgs);
+  }
   function animalFormHTML(a){
-    const v = a || { name:'', species:'cat', sex:'母', age:'', neuter:'未知', status:'健康', place:'', since:'', line:'', traits:[], story:[], logs:[], featured:false, img:'' };
+    const v = a || { name:'', species:'cat', sex:'母', age:'', neuter:'未知', status:'健康', place:'', since:'', line:'', traits:[], story:[], logs:[], featured:false, img:'', imgs:[] };
     const id = a ? a.id : '';
     const opt = function(list, cur){ return list.map(function(x){ return '<option' + (x === cur ? ' selected' : '') + '>' + x + '</option>'; }).join(''); };
     const storyTxt = (v.story || []).join('\n');
     const logsTxt = (v.logs || []).map(function(l){ return l.d + '|' + l.t; }).join('\n');
+    const editLine = a && a.updatedAt ? '最近一次编辑：' + dateTimeLabel(a.updatedAt) + ' · ' + (a.updatedBy || '管理员') : '还没有编辑记录';
     return '<div class="admin-modal" id="adminModal">' +
       '<form class="modal-card" id="animalForm" data-id="' + esc(id) + '">' +
         '<div class="modal-head"><h3>' + (a ? '编辑档案' : '新增档案') + '</h3>' +
           '<button type="button" class="modal-x" data-modal-close aria-label="关闭">×</button></div>' +
         '<div class="modal-body">' +
-          '<div class="modal-photo">' +
-            '<img id="animalPhotoImg" src="' + (a ? imgSrc(a) : NO_IMG) + '" alt="">' +
-            '<label class="mini-btn" for="animalPhoto">换照片</label>' +
-            '<input type="file" id="animalPhoto" accept="image/*" hidden>' +
-          '</div>' +
+          '<div class="modal-photos" id="animalPhotoGrid">' + animalPhotoGridHTML(formPhotos(v)) + '</div>' +
+          '<input type="file" id="animalPhoto" accept="image/*" multiple hidden>' +
+          '<p class="modal-photo-hint">第一张作为封面；档案相册不设张数上限，建议分批添加，图片多时保存会慢一点。</p>' +
+          '<p class="modal-photo-hint">' + esc(editLine) + '</p>' +
           '<div class="modal-grid">' +
             '<label class="mf"><span>名字</span><input name="name" value="' + esc(v.name) + '" maxlength="12"></label>' +
             '<label class="mf"><span>物种</span><select name="species"><option value="cat"' + (v.species === 'cat' ? ' selected' : '') + '>猫</option><option value="dog"' + (v.species === 'dog' ? ' selected' : '') + '>狗</option></select></label>' +
@@ -2382,7 +2878,10 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     closeModal();
     document.body.insertAdjacentHTML('beforeend', animalFormHTML(a));
     const f = $('#animalForm');
-    if(f) f.__img = a ? (a.img || '') : '';
+    if(f){
+      f.__imgs = formPhotos(a);
+      renderAnimalPhotoGrid();
+    }
     const first = $('#animalForm input[name="name"]');
     if(first) first.focus();
   }
@@ -2403,7 +2902,10 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         return { d:(p[0] || '').trim(), t:(p[1] || p[0] || '').trim() };
       }) : [],
       featured: !!f.elements.featured.checked,
-      img: f.__img || ''
+      imgs: (f.__imgs || []).slice(),
+      img: (f.__imgs || [])[0] || '',
+      updatedAt: Date.now(),
+      updatedBy: u.name
     };
     const id = f.getAttribute('data-id');
     if(id){
@@ -2442,9 +2944,11 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   async function restoreDeletedAnimals(){
     const u = currentUser();
     if(!isAdminUser(u)){ toast('只有管理员能恢复档案'); return; }
-    const n = DB.deleted.length + DB.animals.filter(function(s){ return s.hidden; }).length;
+    const commentTombs = DB.deleted.filter(function(x){ return x.indexOf('comment:') === 0; });
+    const animalTombs = DB.deleted.filter(function(x){ return x.indexOf('comment:') !== 0; });
+    const n = animalTombs.length + DB.animals.filter(function(s){ return s.hidden; }).length;
     if(!n){ toast('没有删掉的档案'); return; }
-    DB.deleted = [];
+    DB.deleted = commentTombs;
     DB.animals.forEach(function(s){ delete s.hidden; });
     if(!await saveDB()) return;
     toast('已恢复 ' + n + ' 份档案');
@@ -2588,6 +3092,8 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     pending.submit = [];
     renderThumbs('submit');
     f.reset();
+    await notifyInbox(u.id, '新发现提交已收到', '你提交的「' + name + '」已经进入审核台，核实后会出现在花名册。', 'system');
+    updateNavAccount();
     toast('已提交，等值班同学核实');
     location.hash = '#/account';
   }
@@ -2601,17 +3107,131 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(!text && pending.comment.length === 0){ toast('写一句，或者传一张照片'); return; }
     const list = DB.comments[id] || (DB.comments[id] = []);
     list.unshift({
-      id:uid('c'), userId:u.id, userName:u.name, at:dateOnly(Date.now()),
+      id:uid('c'), userId:u.id, userName:u.name, at:dateOnly(Date.now()), createdAt:Date.now(),
       text:text, photos:pending.comment.slice()
     });
     if(!await saveDB()) return;
     pending.comment = [];
+    const commented = allAnimals().filter(function(a){ return a.id === id; })[0];
+    await notifyInbox(u.id, '留言已发布', '你在「' + ((commented && commented.name) || '档案') + '」下的留言已经发布。', 'system');
     toast('已发布');
     renderDetail(id);
     renderGrid();
     refreshStats();
+    updateNavAccount();
     const head = $('#commentsHead');
     if(head) head.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  async function handlePhotoRequest(f){
+    const u = currentUser();
+    if(!u){ toast('请先登录'); return; }
+    const id = f.getAttribute('data-animal');
+    const photos = pending.photoRequest.slice();
+    if(!photos.length){ toast('至少选一张照片'); return; }
+    const note = String(f.elements.note.value || '').trim();
+    const list = DB.comments[id] || (DB.comments[id] = []);
+    const req = {
+      id:uid('pr'), userId:u.id, userName:u.name, at:dateOnly(Date.now()),
+      type:'photo_request', status:'pending', photos:photos, note:note, reviewNote:''
+    };
+    list.unshift(req);
+    if(!await saveDB()){
+      const idx = list.indexOf(req);
+      if(idx >= 0) list.splice(idx, 1);
+      return;
+    }
+    pending.photoRequest = [];
+    const applied = allAnimals().filter(function(a){ return a.id === id; })[0];
+    await notifyInbox(u.id, '补充照片申请已提交', '你给「' + ((applied && applied.name) || '档案') + '」补充的照片已经进入审核，管理员通过后会加进相册。', 'system');
+    toast('照片申请已提交，等管理员审核');
+    renderDetail(id);
+    updateNavAccount();
+  }
+
+  async function reviewPhotoRequest(animalId, id, act){
+    const u = currentUser();
+    if(!isAdminUser(u)){ toast('只有管理员能审核照片'); return; }
+    const list = DB.comments[animalId] || [];
+    const req = list.filter(function(c){ return c.id === id && c.type === 'photo_request'; })[0];
+    if(!req || req.status !== 'pending'){ toast('这条照片申请已经处理过了'); return; }
+    let note = '已通过审核，照片已加入档案相册';
+    if(act === 'reject'){
+      const reason = window.prompt('退回原因（可选，会员能看到）', '');
+      if(reason === null) return;
+      note = reason.trim() || '未通过审核';
+    }
+    const old = { status:req.status, reviewNote:req.reviewNote, reviewedAt:req.reviewedAt, reviewedBy:req.reviewedBy };
+    req.status = act === 'approve' ? 'approved' : 'rejected';
+    req.reviewNote = note;
+    req.reviewedAt = dateOnly(Date.now());
+    req.reviewedBy = u.name;
+    if(!await saveDB()){
+      Object.assign(req, old);
+      return;
+    }
+    await notifyInbox(req.userId,
+      act === 'approve' ? '补充照片已通过审核' : '补充照片申请已退回',
+      '你给「' + animalName(animalId) + '」补充的照片' + (act === 'approve' ? '已经加入档案相册。' : '没有通过：' + note),
+      'review');
+    toast(act === 'approve' ? '照片已加入档案相册' : '照片申请已退回');
+    renderAccount();
+    if(currentAnimalId === animalId) renderDetail(animalId);
+    renderGrid();
+    renderFeatured();
+    refreshStats();
+  }
+
+  async function setAboutHidden(hidden){
+    const u = currentUser();
+    if(!isOwner(u)){ toast('只有主管理员能改这个设置'); return; }
+    const prev = DB.meta.aboutHidden;
+    DB.meta.aboutHidden = !!hidden;
+    if(!await saveDB()){
+      DB.meta.aboutHidden = prev;
+      renderAccount();
+      return;
+    }
+    syncAboutVisibility();
+    renderAccount();
+    toast(hidden ? '「关于我们」已对普通会员隐藏' : '「关于我们」已对所有人开放');
+  }
+
+  async function deleteComment(animalId, id, isSeed){
+    const u = currentUser();
+    if(!isAdminUser(u)){ toast('只有管理员能删留言'); return; }
+    const list = DB.comments[animalId] || [];
+    let c = null, idx = -1;
+    if(isSeed){
+      c = (SEED_COMMENTS[animalId] || []).filter(function(x){ return x.id === id; })[0];
+    }else{
+      idx = list.map(function(x){ return x.id; }).indexOf(id);
+      c = idx >= 0 ? list[idx] : null;
+    }
+    if(!c){ toast('这条留言已经不在页面上了'); return; }
+    if(!window.confirm('删掉「' + (c.userName || '会员') + '」的这条留言？删除后不能恢复。')) return;
+    if(isSeed){
+      const tomb = 'comment:' + id;
+      if(DB.deleted.indexOf(tomb) === -1) DB.deleted.push(tomb);
+      if(!await saveDB()){
+        DB.deleted = DB.deleted.filter(function(x){ return x !== tomb; });
+        return;
+      }
+    }else{
+      try{
+        await sbReq('/rest/v1/comments?id=eq.' + encodeURIComponent(id), { method:'DELETE' });
+      }catch(err){
+        toast('删除失败：' + (err.message || '网络异常'));
+        return;
+      }
+      list.splice(idx, 1);
+      if(SYNC_BASE && SYNC_BASE.comments) delete SYNC_BASE.comments[id];
+    }
+    toast('留言已删除');
+    if(currentAnimalId === animalId) renderDetail(animalId);
+    renderGrid();
+    renderFeatured();
+    refreshStats();
   }
 
   /* ================= 路由 ================= */
@@ -2648,8 +3268,16 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const parts = raw.split('/').filter(Boolean);
     let view = 'home', id = null;
 
+    if($('#photoGalleryModal')) closePhotoGallery();
+
     if(parts[0] === 'animal' && parts[1]){ view = 'animal'; id = decodeURIComponent(parts[1]); }
     else if(parts[0] && VIEWS[parts[0]]){ view = parts[0]; }
+
+    if(view === 'about' && !canSeeAbout(currentUser())){
+      toast('「关于我们」板块暂未开放');
+      location.replace('#/');
+      return;
+    }
 
     Object.keys(VIEWS).forEach(function(k){
       const el = document.getElementById(VIEWS[k]);
@@ -2660,6 +3288,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(view === 'account') renderAccount();
     if(view === 'submit') syncSubmit();
     if(view === 'animals'){ renderChips(); renderGrid(); }
+    if(view === 'home') renderHeroArt();
     refreshStats();
 
     $$('.nav-links a[data-nav]').forEach(function(a){
@@ -2698,6 +3327,8 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(f.id === 'loginForm'){ e.preventDefault(); handleLogin(f); return; }
     if(f.id === 'registerForm'){ e.preventDefault(); handleRegister(f); return; }
     if(f.id === 'commentForm'){ e.preventDefault(); handleComment(f); return; }
+    if(f.id === 'photoRequestForm'){ e.preventDefault(); handlePhotoRequest(f); return; }
+    if(f.id === 'messageForm'){ e.preventDefault(); handleMessageSend(f); return; }
     if(f.id === 'submitForm'){ e.preventDefault(); handleSubmit(f); return; }
     if(f.id === 'animalForm'){ e.preventDefault(); handleAnimalForm(f); return; }
   });
@@ -2706,24 +3337,29 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     const t = e.target;
     if(t && t.id === 'animalPhoto'){
       const f = $('#animalForm');
-      const file = t.files && t.files[0];
-      if(!f || !file) return;
-      try{
-        const data = await shrinkImage(file, 1000, 0.76);
-        f.__img = data;
-        const prev = $('#animalPhotoImg');
-        if(prev) prev.src = data;
-      }catch(err){ toast('这张图读不出来'); }
+      if(!f) return;
+      const files = Array.prototype.slice.call(t.files || []);
+      for(let i=0;i<files.length;i++){
+        try{
+          const data = await shrinkImage(files[i], 1000, 0.76);
+          f.__imgs.push(data);
+        }catch(err){ toast('这张图读不出来'); }
+      }
       t.value = '';
+      renderAnimalPhotoGrid();
+      return;
+    }
+    if(t && t.id === 'aboutHiddenToggle'){
+      setAboutHidden(t.checked);
       return;
     }
     if(t && t.getAttribute && t.getAttribute('data-role-user')){
       setUserRole(t.getAttribute('data-role-user'), t.value);
       return;
     }
-    if(!t || t.id !== 'commentPhotos' && t.id !== 'submitPhotos') return;
-    const kind = t.id === 'commentPhotos' ? 'comment' : 'submit';
-    const max = kind === 'comment' ? MAX_COMMENT_PHOTOS : MAX_SUBMIT_PHOTOS;
+    if(!t || t.id !== 'commentPhotos' && t.id !== 'submitPhotos' && t.id !== 'photoRequestPhotos') return;
+    const kind = t.id === 'commentPhotos' ? 'comment' : (t.id === 'submitPhotos' ? 'submit' : 'photoRequest');
+    const max = kind === 'comment' ? MAX_COMMENT_PHOTOS : (kind === 'submit' ? MAX_SUBMIT_PHOTOS : MAX_PHOTO_REQUEST);
     const picked = Array.prototype.slice.call(t.files || []);
     const files = picked.slice(0, Math.max(0, max - pending[kind].length));
     if(picked.length > files.length) toast('最多 ' + max + ' 张，多出来的没加进来');
@@ -2750,12 +3386,53 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       return;
     }
 
+    const mr = e.target.closest('[data-msg-read]');
+    if(mr){
+      markMessageRead(mr.getAttribute('data-msg-read'));
+      return;
+    }
+
+    const arm = e.target.closest('[data-animal-photo-rm]');
+    if(arm){
+      const f = $('#animalForm');
+      const idx = Number(arm.getAttribute('data-animal-photo-rm'));
+      if(f && f.__imgs && idx >= 0){
+        f.__imgs.splice(idx, 1);
+        renderAnimalPhotoGrid();
+      }
+      return;
+    }
+
     const rm = e.target.closest('.thumb-x');
     if(rm){
       const kind = rm.getAttribute('data-rm');
       const idx = Number(rm.getAttribute('data-idx'));
       if(pending[kind] && idx >= 0) pending[kind].splice(idx,1);
       renderThumbs(kind);
+      return;
+    }
+
+    const galleryAll = e.target.closest('[data-detail-all]');
+    if(galleryAll){
+      openPhotoGallery(galleryAll.getAttribute('data-detail-all'));
+      return;
+    }
+    if(e.target.closest('[data-photo-gallery-close]') || e.target.id === 'photoGalleryModal'){
+      closePhotoGallery();
+      return;
+    }
+    const galleryPick = e.target.closest('[data-gallery-photo]');
+    if(galleryPick){
+      const animalId = galleryPick.getAttribute('data-gallery-animal');
+      const idx = Number(galleryPick.getAttribute('data-gallery-photo'));
+      const a = allAnimals().filter(function(x){ return x.id === animalId; })[0];
+      const photos = a ? animalImgs(a) : [];
+      const main = $('#detailMainImg');
+      if(main && photos[idx]) main.src = imgSrcOf(photos[idx]);
+      $$('.detail-thumb').forEach(function(el){
+        el.classList.toggle('is-on', el.getAttribute('data-detail-photo') === String(idx));
+      });
+      closePhotoGallery();
       return;
     }
 
@@ -2773,6 +3450,27 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     if(ae){ openAnimalEditor(ae.getAttribute('data-animal-edit')); return; }
     const ad = e.target.closest('[data-animal-del]');
     if(ad){ deleteAnimal(ad.getAttribute('data-animal-del')); return; }
+    const cd = e.target.closest('[data-comment-del]');
+    if(cd){
+      deleteComment(cd.getAttribute('data-comment-animal'), cd.getAttribute('data-comment-del'), cd.getAttribute('data-comment-seed') === '1');
+      return;
+    }
+    const pr = e.target.closest('[data-photo-review]');
+    if(pr){
+      reviewPhotoRequest(pr.getAttribute('data-photo-animal'), pr.getAttribute('data-photo-review'), pr.getAttribute('data-photo-act'));
+      return;
+    }
+    const dp = e.target.closest('[data-detail-photo]');
+    if(dp){
+      const animalId = dp.getAttribute('data-detail-animal');
+      const idx = Number(dp.getAttribute('data-detail-photo'));
+      const a = allAnimals().filter(function(x){ return x.id === animalId; })[0];
+      const photos = a ? animalImgs(a) : [];
+      const main = $('#detailMainImg');
+      if(main && photos[idx]) main.src = imgSrcOf(photos[idx]);
+      $$('.detail-thumb').forEach(function(el){ el.classList.toggle('is-on', el === dp); });
+      return;
+    }
     if(e.target.closest('#startEditBtn')){ enterEditMode(); return; }
     if(e.target.closest('#clearTextBtn')){
       if(!DB.content || !Object.keys(DB.content).length){ toast('还没有文字改动'); return; }
@@ -2792,6 +3490,8 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
       }
       return;
     }
+    if(e.target.closest('.eb-preview')){ previewEditMode(); return; }
+    if(e.target.closest('.eb-resume')){ resumeEditMode(); return; }
     if(e.target.closest('.eb-save')){ exitEditMode(true); return; }
     if(e.target.closest('.eb-reset')){ ceResetPage(); return; }
     if(e.target.closest('.eb-exit')){ exitEditMode(false); return; }
@@ -2816,6 +3516,10 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
         sub.reviewNote = note;
       }
       if(!await saveDB()) return;
+      await notifyInbox(sub.byId,
+        act === 'approve' ? '新发现已通过审核' : '新发现审核结果',
+        '你提交的「' + sub.name + '」' + (act === 'approve' ? '已经收录进花名册。' : '没有通过：' + sub.reviewNote),
+        'review');
       toast(act === 'approve' ? '已收录，档案出现在花名册' : '已驳回');
       renderAccount();
       renderChips();
