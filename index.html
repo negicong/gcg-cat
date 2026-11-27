@@ -1693,20 +1693,33 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     return SB_URL + '/storage/v1/object/public/' + SB_BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/');
   }
   async function sbUploadObject(path, blob, contentType){
-    const token = await sbToken();
-    if(!token || !sbSession || !sbSession.user) throw new Error('登录后才能上传图片');
-    const r = await sbFetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/'), {
-      method:'POST',
-      headers:{
-        apikey:SB_KEY,
-        Authorization:'Bearer ' + token,
-        'Content-Type':contentType || 'image/jpeg'
-      },
-      body:blob
-    }, 50000);
+    if(!sbSession || !sbSession.user) throw new Error('登录后才能上传图片');
+    const url = SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/');
+    const send = async function(token){
+      return sbFetch(url, {
+        method:'POST',
+        headers:{
+          apikey:SB_KEY,
+          Authorization:'Bearer ' + token,
+          'Content-Type':contentType || 'image/jpeg'
+        },
+        body:blob
+      }, 50000);
+    };
+    let token = await sbToken();
+    if(!token) throw new Error('登录状态已过期，请重新登录');
+    let r = await send(token);
+    if(r.status === 401 && sbSession && sbSession.refresh_token){
+      const refreshed = await sbRefresh();
+      if(refreshed){
+        token = await sbToken();
+        if(token) r = await send(token);
+      }
+    }
     if(!r.ok){
       let msg = '';
       try{ const d = await r.json(); msg = d.message || d.error || ''; }catch(e){}
+      if(r.status === 401) msg = '登录状态已过期，请重新登录后再试';
       throw new Error(msg || ('图片上传失败 HTTP ' + r.status));
     }
     return storagePublicUrl(path);
@@ -1714,12 +1727,12 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
   async function uploadImageToStorage(value, kind){
     const raw = String(value || '');
     if(!isDataImage(raw)) return raw;
-    const user = currentUser();
-    if(!user) throw new Error('登录后才能上传图片');
+    if(!currentUser() || !sbSession || !sbSession.user) throw new Error('登录后才能上传图片');
+    const authUser = sbSession.user;
     const parsed = dataUrlBlob(raw);
     const ext = storageExt(parsed.mime);
     const leaf = uid('img') + '.' + ext;
-    const path = user.id + '/' + String(kind || 'photo').replace(/[^a-z0-9_-]/gi, '') + '/' + leaf;
+    const path = authUser.id + '/' + String(kind || 'photo').replace(/[^a-z0-9_-]/gi, '') + '/' + leaf;
     const fullUrl = await sbUploadObject(path, parsed.blob, parsed.mime);
     let thumbUrl = '';
     try{
@@ -1740,6 +1753,7 @@ body.is-editing img[data-ikey]{outline:2px dashed rgba(207,91,55,.55);outline-of
     try{
       return await uploadImagesForStorage(list, kind);
     }catch(e){
+      console.error('图片上传失败', e);
       toast('图片上传失败：' + (e.message || '网络异常') + '。照片还在，检查网络后再试一次');
       return null;
     }
